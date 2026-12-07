@@ -1,0 +1,73 @@
+dataset,order,component,metric,diff,lo,hi,n_batches,rows,within_noise
+markets,random (expected),cutoff (D_33 - D_e),ratio_of_sums,0.035987043261160645,0.035930647655270445,0.03604442253541466,54,540,False
+markets,random (expected),cutoff (D_33 - D_e),mean_batch_ratio,0.03598922555848725,0.03593270689050728,0.0360462978052517,54,540,False
+markets,random (expected),cutoff (D_33 - D_e),p_best,-0.0020207750793106993,-0.0020207750793106993,-0.0020207750793106993,54,540,False
+markets,random (expected),"coins, secretary mode (F - Dm)",ratio_of_sums,-0.004166415148204927,-0.006183646764931744,-0.002343457133789006,54,540,False
+markets,random (expected),"coins, secretary mode (F - Dm)",mean_batch_ratio,-0.004135354183129822,-0.006150559301534579,-0.0023214382567791152,54,540,False
+markets,random (expected),"coins, secretary mode (F - Dm)",p_best,-0.002518518518518539,-0.004481997530864228,-0.0007529845679012418,54,540,False
+markets,random (expected),prediction phase and switch timing (C - F),ratio_of_sums,0.004999533510496201,0.004015880836518817,0.006003994178425682,54,540,False
+markets,random (expected),prediction phase and switch timing (C - F),mean_batch_ratio,0.005000210882818212,0.004023525244727571,0.005999347088525021,54,540,False
+markets,random (expected),prediction phase and switch timing (C - F),p_best,-0.013552098765432103,-0.014750067901234567,-0.012200246913580253,54,540,False
+markets,random (expected),total (C - D_e),ratio_of_sums,0.03568015522497903,0.03301040117344224,0.03821748375535711,54,540,False
+markets,random (expected),total (C - D_e),mean_batch_ratio,0.03574618598157423,0.03307783174991824,0.03828463254671784,54,540,False
+markets,random (expected),total (C - D_e),p_best,-0.019320428825763066,-0.022078946726997655,-0.016561528208479115,54,540,False
+markets,random (expected),"alt: prediction phase, no coins (B - Dm)",ratio_of_sums,0.005001647856632596,0.004017994680978654,0.006005433371279301,54,540,False
+markets,random (expected),"alt: prediction phase, no coins (B - Dm)",mean_batch_ratio,0.005002309648250314,0.004026342351284004,0.006002918037384634,54,540,False
+markets,random (expected),"alt: prediction phase, no coins (B - Dm)",p_best,-0.01355,-0.014750015432098765,-0.012198148148148149,54,540,False
+markets,random (expected),alt: coins in full rule (C - B),ratio_of_sums,-0.004168529494341322,-0.006185708907270299,-0.0023455741959812534,54,540,False
+markets,random (expected),alt: coins in full rule (C - B),mean_batch_ratio,-0.004137452948561922,-0.0061506117706703915,-0.0023236019464273733,54,540,False
+markets,random (expected),alt: coins in full rule (C - B),p_best,-0.0025206172839506388,-0.004481997530864231,-0.000755109567901249,54,540,False
+llm,random (expected),cutoff (D_33 - D_e),ratio_of_sums,0.028437462032187777,0.028130720480683706,0.028737854433794417,120,1200,False
+llm,random (expected),cutoff (D_33 - D_e),mean_batch_ratio,0.028709489704560033,0.028427811162870024,0.0289943511553872,120,1200,False
+llm,random (expected),cutoff (D_33 - D_e),p_best,-0.0020207750793106993,-0.0020207750793106993,-0.0020207750793106993,120,1200,False
+llm,random (expected),"coins, secretary mode (F - Dm)",ratio_of_sums,-0.0003615225967447122,-0.000801840382845423,-1.5699531958826557e-05,120,1200,False
+llm,random (expected),"coins, secretary mode (F - Dm)",mean_batch_ratio,-0.00042816340643371206,-0.0009258123431989315,-3.771902707646418e-05,120,1200,False
+llm,random (expected),"coins, secretary mode (F - Dm)",p_best,4.344444444445497e-06,-0.0005683902777777803,0.0004978591666666719,120,1200,True
+llm,random (expected),prediction phase and switch timing (C - F),ratio_of_sums,-0.0005653320995744338,-0.0006533046420023308,-0.0004760946902879065,120,1200,False
+llm,random (expected),prediction phase and switch timing (C - F),mean_batch_ratio,-0.0005618704854697496,-0.0006483012001330809,-0.0004754254761362142,120,1200,False
+llm,random (expected),prediction phase and switch timing (C - F),p_best,-0.0006208333333333336,-0.0007163888888888888,-0.0005266458333333333,120,1200,False
+llm,random (expected),total (C - D_e),ratio_of_sums,0.02690351253265444,0.025512663681184124,0.028269081808822306,120,1200,False
+llm,random (expected),total (C - D_e),mean_batch_ratio,0.027062569656700397,0.0256482025194834,0.028413340354877702,120,1200,False
+llm,random (expected),total (C - D_e),p_best,-0.002326763393664279,-0.0038056567269976137,-0.0008640639492198328,120,1200,False
+llm,random (expected),"alt: prediction phase, no coins (B - Dm)",ratio_of_sums,-0.0005653320995744338,-0.0006533046420025473,-0.0004760946902877955,120,1200,False
+llm,random (expected),"alt: prediction phase, no coins (B - Dm)",mean_batch_ratio,-0.0005618704854697496,-0.0006483012001330809,-0.0004754254761362142,120,1200,False
+llm,random (expected),"alt: prediction phase, no coins (B - Dm)",p_best,-0.0006208333333333336,-0.0007163888888888888,-0.0005266458333333333,120,1200,False
+llm,random (expected),alt: coins in full rule (C - B),ratio_of_sums,-0.0003615225967447122,-0.000801840382845534,-1.5699531958829332e-05,120,1200,False
+llm,random (expected),alt: coins in full rule (C - B),mean_batch_ratio,-0.00042816340643371206,-0.0009258123431989315,-3.771902707646418e-05,120,1200,False
+llm,random (expected),alt: coins in full rule (C - B),p_best,4.344444444445497e-06,-0.0005683902777777803,0.0004978591666666719,120,1200,True
+markets,as in data,cutoff (D_33 - D_e),ratio_of_sums,0.025680069259535587,0.013200280061700409,0.03966543388317472,54,540,False
+markets,as in data,cutoff (D_33 - D_e),mean_batch_ratio,0.02578971587949301,0.013245748782925785,0.03958544431750194,54,540,False
+markets,as in data,cutoff (D_33 - D_e),p_best,-0.025925925925925925,-0.04814814814814815,-0.003703703703703704,54,540,False
+markets,as in data,"coins, secretary mode (F - Dm)",ratio_of_sums,-0.0031668117155387865,-0.005713145766902086,-0.0006343678768249289,54,540,False
+markets,as in data,"coins, secretary mode (F - Dm)",mean_batch_ratio,-0.0031463956086306448,-0.005666666666666667,-0.0006290442998091041,54,540,False
+markets,as in data,"coins, secretary mode (F - Dm)",p_best,-0.001888888888888889,-0.005037037037037037,0.0012592592592592592,54,540,True
+markets,as in data,prediction phase and switch timing (C - F),ratio_of_sums,0.0009011553711899545,-0.007081092772665001,0.00984237042472193,54,540,True
+markets,as in data,prediction phase and switch timing (C - F),mean_batch_ratio,0.0008637493081664402,-0.007104993337257984,0.009770644860230044,54,540,True
+markets,as in data,prediction phase and switch timing (C - F),p_best,-0.016666666666666666,-0.02962962962962963,-0.003703703703703704,54,540,False
+markets,as in data,total (C - D_e),ratio_of_sums,0.023414412915186755,0.008173769607449633,0.03954446706363987,54,540,False
+markets,as in data,total (C - D_e),mean_batch_ratio,0.0235070695790288,0.008296056495352026,0.03960048254744821,54,540,False
+markets,as in data,total (C - D_e),p_best,-0.04448148148148148,-0.07103703703703704,-0.019185185185185184,54,540,False
+markets,as in data,"alt: prediction phase, no coins (B - Dm)",ratio_of_sums,0.0009011553711899545,-0.00708109277266511,0.009842370424721927,54,540,True
+markets,as in data,"alt: prediction phase, no coins (B - Dm)",mean_batch_ratio,0.0008637493081664402,-0.007104993337257984,0.009770644860230044,54,540,True
+markets,as in data,"alt: prediction phase, no coins (B - Dm)",p_best,-0.016666666666666666,-0.02962962962962963,-0.003703703703703704,54,540,False
+markets,as in data,alt: coins in full rule (C - B),ratio_of_sums,-0.0031668117155387865,-0.005713145766902303,-0.0006343678768249261,54,540,False
+markets,as in data,alt: coins in full rule (C - B),mean_batch_ratio,-0.0031463956086306448,-0.005666666666666667,-0.0006290442998091041,54,540,False
+markets,as in data,alt: coins in full rule (C - B),p_best,-0.001888888888888889,-0.005037037037037037,0.0012592592592592592,54,540,True
+llm,as in data,cutoff (D_33 - D_e),ratio_of_sums,0.02484355577834818,0.0138759042239361,0.03706581145666916,120,1200,False
+llm,as in data,cutoff (D_33 - D_e),mean_batch_ratio,0.025649016072647534,0.014719657551462054,0.03783605488199841,120,1200,False
+llm,as in data,cutoff (D_33 - D_e),p_best,-0.011666666666666667,-0.0275,0.005,120,1200,True
+llm,as in data,"coins, secretary mode (F - Dm)",ratio_of_sums,-0.0005596779059121593,-0.0014666419057290602,0.00015023247527370676,120,1200,True
+llm,as in data,"coins, secretary mode (F - Dm)",mean_batch_ratio,-0.0007205388606552688,-0.0018457789324144577,0.00012116035824304464,120,1200,True
+llm,as in data,"coins, secretary mode (F - Dm)",p_best,0.0,-0.0014166666666666666,0.0014166666666666666,120,1200,True
+llm,as in data,prediction phase and switch timing (C - F),ratio_of_sums,-0.0005158947325428764,-0.001824920705487007,0.0005243137529290232,120,1200,True
+llm,as in data,prediction phase and switch timing (C - F),mean_batch_ratio,-0.0005708734292287178,-0.0018990992876874902,0.00047094801292665617,120,1200,True
+llm,as in data,prediction phase and switch timing (C - F),p_best,-0.0008333333333333334,-0.0025,0.0,120,1200,True
+llm,as in data,total (C - D_e),ratio_of_sums,0.023767983139893145,0.013048903191365337,0.0359825817253436,120,1200,False
+llm,as in data,total (C - D_e),mean_batch_ratio,0.024357603782763547,0.013547018285269346,0.03672511791689132,120,1200,False
+llm,as in data,total (C - D_e),p_best,-0.0125,-0.0278,0.0038833333333333333,120,1200,True
+llm,as in data,"alt: prediction phase, no coins (B - Dm)",ratio_of_sums,-0.0005158947325428764,-0.0018249207054869016,0.000524313752928915,120,1200,True
+llm,as in data,"alt: prediction phase, no coins (B - Dm)",mean_batch_ratio,-0.0005708734292287178,-0.0018990992876874902,0.00047094801292665617,120,1200,True
+llm,as in data,"alt: prediction phase, no coins (B - Dm)",p_best,-0.0008333333333333334,-0.0025,0.0,120,1200,True
+llm,as in data,alt: coins in full rule (C - B),ratio_of_sums,-0.0005596779059121593,-0.001466641905729063,0.0001502324752736013,120,1200,True
+llm,as in data,alt: coins in full rule (C - B),mean_batch_ratio,-0.0007205388606552688,-0.0018457789324144577,0.00012116035824304464,120,1200,True
+llm,as in data,alt: coins in full rule (C - B),p_best,0.0,-0.0014166666666666666,0.0014166666666666666,120,1200,True
