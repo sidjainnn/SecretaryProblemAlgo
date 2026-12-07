@@ -1,0 +1,21 @@
+{
+  "seed": 17,
+  "n": 50,
+  "samples": 3000,
+  "errs": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.5
+  ],
+  "points": [
+    "mean",
+    "median",
+    "sample"
+  ],
+  "dist_source": "synthetic LogNormal(mu_i, sigma=err), mu_i ~ Unif(0, 2)",
+  "runtime_s": 269.55776166915894,
+  "git_rev": "75b8134"
+}
