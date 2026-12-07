@@ -1,0 +1,48 @@
+{
+  "data_seed": 0,
+  "order_seed": 2026,
+  "n_orders": 1000,
+  "official_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "predictors": {
+    "markets": "pred_provided",
+    "llm": "pred_lgbm"
+  },
+  "manifold_batches_sha256": "f8a1933b859293d0bc4d283777154e83943c8b56003a6049eb54860e09172c63",
+  "manifold_batches_file": "data/frozen/manifold_batches_dataseed0.csv",
+  "llm_batches_sha256": "c06017809e7cd2970b99c0f6e3baad8fd9a08d2dd78005a86dc5bce65054e2c9",
+  "llm_batches_file": "data/frozen/llm_batches_dataseed0.csv",
+  "batch_stats": {
+    "llm_hours_total": 168,
+    "llm_hours_kept": 168,
+    "llm_hours_dropped_lt500": 0,
+    "llm_test_hours_total": 120,
+    "llm_test_hours_kept": 120,
+    "llm_sampled_per_hour_min_median_max": [
+      712,
+      1699,
+      2685
+    ],
+    "manifold_batches_per_cohort": {
+      "2025-Q2": 12,
+      "2025-Q3": 32,
+      "2025-Q4": 34,
+      "2026-Q1": 20
+    }
+  },
+  "prophet_T": {
+    "markets": 98.4168936367045,
+    "llm": 1024.0000005291051
+  },
+  "runtime_s": 51.43432807922363
+}

@@ -180,3 +180,48 @@ def stochastic(alg: Algorithm, family, n_samples: int, seed: int) -> StochasticE
     return StochasticEstimate(m / emax, (m - Z95 * se) / emax, (m + Z95 * se) / emax, m, emax,
                               float(rv.mean()), n_samples, time.perf_counter() - t0,
                               family.dist_source, float(sw.mean()))
+
+
+# --------------------------------------------------------------------- cutoff rule, exact by rank
+def cutoff_rank_probs(n: int, tau: float, nodes: int = 800) -> np.ndarray:
+    """P(the continuous-time cutoff rule hires the rank-j candidate), j = 1 (best) .. n, for
+    distinct values and i.i.d. Uniform(0, 1) arrival times. The rule rejects arrivals before tau,
+    then hires the first arrival better than everything seen so far.
+
+    Candidate j is hired iff it arrives at some t > tau, the j - 1 better candidates all arrive
+    after t, and either no worse candidate arrives before t or the best of the worse ones that
+    did (uniform in time on [0, t)) arrived before tau. Hence
+        P_j = integral_tau^1 (1-t)^(j-1) [ (1-t)^(n-j) + (1 - (1-t)^(n-j)) tau / t ] dt,
+    evaluated with Gauss-Legendre quadrature (smooth integrand on [tau, 1]).
+    P(nobody hired) = 1 - sum_j P_j = tau for n >= 1 (the best arrives before tau)."""
+    if n < 1:
+        return np.zeros(0)
+    x, w = np.polynomial.legendre.leggauss(nodes)
+    t = 0.5 * (1 - tau) * x + 0.5 * (1 + tau)
+    w = 0.5 * (1 - tau) * w
+    j = np.arange(1, n + 1)[:, None]
+    s = 1.0 - t[None, :]
+    worse = s ** (n - j)
+    integrand = s ** (j - 1) * (worse + (1 - worse) * tau / t[None, :])
+    return integrand @ w
+
+
+def cutoff_expected(values, tau: float) -> dict:
+    """Exact expectation over random arrival order of the cutoff rule on one batch:
+    {'value': E[value hired], 'ratio': E[value]/max, 'p_best': P(hire the best),
+     'p_hire': P(hire anyone)}. Values must be distinct."""
+    v = np.sort(np.asarray(values, float))[::-1]
+    p = cutoff_rank_probs(len(v), tau)
+    ev = float(p @ v)
+    return {"value": ev, "ratio": ev / v[0], "p_best": float(p[0]), "p_hire": float(p.sum())}
+
+
+def threshold_expected(values, T: float) -> dict:
+    """Exact expectation over random arrival order of 'hire the first value >= T': the first
+    arrival among the values >= T is uniform among them."""
+    v = np.asarray(values, float)
+    above = v[v >= T]
+    if len(above) == 0:
+        return {"value": 0.0, "ratio": 0.0, "p_best": 0.0, "p_hire": 0.0}
+    return {"value": float(above.mean()), "ratio": float(above.mean() / v.max()),
+            "p_best": 1.0 / len(above), "p_hire": 1.0}
