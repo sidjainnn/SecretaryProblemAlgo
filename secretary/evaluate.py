@@ -83,7 +83,7 @@ def exact(alg: Algorithm, inst: Instance) -> Estimate:
     m = len(free)
     istar, vstar = inst.i_star, inst.v_star
 
-    terms, best_terms, sw_terms = [], [], []
+    terms, best_terms, sw_terms, weights = [], [], [], []
     times = np.zeros(inst.n)
     for i, ti in fixed.items():
         times[i] = ti
@@ -101,12 +101,17 @@ def exact(alg: Algorithm, inst: Instance) -> Estimate:
                     times[perm[pos]] = a + (b - a) * (j + 1) / (c + 1)
                     pos += 1
             res = run(alg, inst, times)
-            terms.append(w_comp * res.expected_value / vstar)
+            terms.append(w_comp * (res.expected_value / vstar))
             best_terms.append(w_comp * res.hire_probs[istar])
             sw_terms.append(w_comp * res.switched)
-    mean = math.fsum(terms)
+            weights.append(w_comp)
+    # The weights sum to 1 mathematically; dividing by their floating-point sum removes the
+    # rounding in the weights themselves (so, e.g., a ratio that is 1 on every arrival order
+    # evaluates to exactly 1.0).
+    W = math.fsum(weights)
+    mean = math.fsum(terms) / W
     return Estimate(mean, mean, mean, 0.0, len(terms), time.perf_counter() - t0, "exact",
-                    math.fsum(best_terms), math.fsum(sw_terms))
+                    math.fsum(best_terms) / W, math.fsum(sw_terms) / W)
 
 
 def _compositions(m: int, R: int):
