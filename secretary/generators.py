@@ -7,7 +7,7 @@ keep values and predictions distinct.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Sequence
+from typing import Callable, Optional, Sequence
 
 import numpy as np
 from scipy import stats
@@ -145,6 +145,8 @@ class StochasticFamily:
     vhat: np.ndarray
     dist_source: str
     name: str
+    #: optional fast vectorized sampler rng -> values, equivalent in law to the dists
+    sampler: Optional[Callable] = None
 
     @property
     def n(self):
@@ -152,7 +154,10 @@ class StochasticFamily:
 
     def draw(self, rng: np.random.Generator) -> Instance:
         while True:
-            v = np.array([d.rvs(random_state=rng) for d in self.dists], dtype=float)
+            if self.sampler is not None:
+                v = np.asarray(self.sampler(rng), dtype=float)
+            else:
+                v = np.array([d.rvs(random_state=rng) for d in self.dists], dtype=float)
             if _distinct_positive(v):
                 return Instance(v, self.vhat, self.dists, self.dist_source, self.name)
 
@@ -177,5 +182,7 @@ def stochastic_from_dists(n: int, err: float, rng: np.random.Generator, point: s
         raise ValueError("point must be mean, median or sample")
     src = (f"synthetic: candidate i ~ LogNormal(mu_i, sigma={err}), mu_i ~ Unif({loc_low},{loc_high}), "
            f"prediction = {point} of the same distribution")
+    mu_fixed = mu.copy()
+    sampler = lambda r: np.exp(mu_fixed + err * r.standard_normal(n))   # same law as dists
     return StochasticFamily(dists, np.asarray(vhat, float), src,
-                            f"stochastic_from_dists(n={n},err={err},point={point})")
+                            f"stochastic_from_dists(n={n},err={err},point={point})", sampler)

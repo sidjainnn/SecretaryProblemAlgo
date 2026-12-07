@@ -123,3 +123,12 @@ def test_instance_validation():
     inst = Instance([1.0, 2.0, 4.0], [1.5, 2.0, 1.0])
     assert inst.eps == pytest.approx(0.75) and inst.i_hat == 1 and inst.i_star == 2
     assert inst.eps_refined == pytest.approx(max(1 - 2.0 / 4.0, 2.0 / 2.0 - 1))
+
+
+def test_fast_sampler_matches_distributions():
+    from scipy import stats as st
+    fam = g.stochastic_from_dists(4, 0.7, np.random.default_rng(13))
+    rng = np.random.default_rng(14)
+    draws = np.array([fam.draw(rng).v for _ in range(4000)])
+    for i, d in enumerate(fam.dists):
+        assert st.kstest(draws[:, i], d.cdf).pvalue > 0.001
