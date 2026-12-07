@@ -1,0 +1,15 @@
+{
+  "seed": 0,
+  "semi_seed": 12345,
+  "semi_sigmas": [
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.4,
+    0.8
+  ],
+  "with_llm": true,
+  "batches": "reproduced from secretary_batches.py (same rng order)",
+  "runtime_s": 167.4710772037506
+}

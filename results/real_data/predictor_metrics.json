@@ -1,0 +1,31 @@
+{
+  "llm": {
+    "weak": {
+      "test_mae_log": 1.1500439069023243,
+      "test_median_abs_rel_err": 0.8571428571428572,
+      "test_share_err_gt_0.63": 0.6498857758833826
+    },
+    "lgbm": {
+      "test_mae_log": 1.0338615977342804,
+      "test_median_abs_rel_err": 0.6837989271430345,
+      "test_share_err_gt_0.63": 0.5437760218360909
+    },
+    "lgbm_lag": {
+      "test_mae_log": 1.0366923405292734,
+      "test_median_abs_rel_err": 0.6819268091032368,
+      "test_share_err_gt_0.63": 0.5400526123203814
+    }
+  },
+  "manifold": {
+    "weak": {
+      "test_mae_log": 0.48381891315405406,
+      "test_median_abs_rel_err": 0.3514711456902164,
+      "test_share_err_gt_0.63": 0.2475925925925926
+    },
+    "provided": {
+      "test_mae_log": 0.44294547260750217,
+      "test_median_abs_rel_err": 0.31608111844047476,
+      "test_share_err_gt_0.63": 0.22203703703703703
+    }
+  }
+}
