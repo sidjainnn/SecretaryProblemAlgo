@@ -4,5 +4,6 @@ matplotlib
 pytest
 pandas
 lightgbm
+scikit-learn
 openpyxl
 pillow

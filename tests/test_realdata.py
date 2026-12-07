@@ -56,3 +56,28 @@ def test_binned_residual_model_uses_bins():
     lo, hi = m.dists(np.array([10.0, 90.0]))
     assert lo.ppf(0.5) == pytest.approx(5.0, rel=0.02)
     assert hi.ppf(0.5) == pytest.approx(180.0, rel=0.02)
+
+
+HAVE_LLM = os.path.exists(os.path.join(R.DATA_DIR, "azure_conv_1week.csv"))
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(not (HAVE_PM and HAVE_LLM), reason="real data not downloaded")
+def test_llm_batches_match_meeting4():
+    """LLM batches, jittered values and the LightGBM predictor match secretary_batches.py when
+    both run Manifold then LLM on one rng seeded 0 (the Meeting 4 order)."""
+    import secretary_batches as SB
+    SB.DATA_DIR = R.DATA_DIR
+    SB.rng = np.random.default_rng(0)
+    SB.run(SB.load_pm())
+    res, T, llmj = SB.run(SB.load_llm())
+    mine = R.load_all(0, with_llm=True)["llm"]
+    a = llmj.sort_values(["batch", "t"]).reset_index(drop=True)
+    b = mine.sort_values(["batch", "t"]).reset_index(drop=True)
+    assert len(a) == len(b) and np.array_equal(a.t.values, b.t.values)
+    assert np.array_equal(a.actual.values, b.actual.values)
+    assert np.allclose(a.predicted.values, b.pred_lgbm.values, rtol=1e-9)
+    alg = Karisani.rosp()
+    for (bid, g), r in zip(b[~b.is_train].groupby("batch", sort=True), res.itertuples()):
+        out = run(alg, Instance(g.actual.values, g.pred_lgbm.values), g.t.values)
+        assert out.expected_value == pytest.approx(r.musco, rel=1e-9)
