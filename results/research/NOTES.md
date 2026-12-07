@@ -7,12 +7,18 @@ Labels: verifier = numerical enumeration of case formulas; adversary = exact eva
    finds instances achieving exactly these values. So both numbers are Algorithm 1's actual ratios.
 2. Re-optimized COSP parameters (tau 0.3748, beta 0.6397, gamma 0.2649, delta 0.4523): 0.26485 verifier.
 3. Random beta (Track A): at the paper's tau, gamma, delta the best beta distribution (LP over a
-   49-point grid) certifies 0.26641; the adversary reaches 0.2664 (tight). The joint search over
-   (tau, gamma, delta) had reached about 0.2684 when the session stopped; final output goes to
-   random_beta.json (experiments/research_random_beta.py).
-4. Tiered (value-aware) coins for ihat: after about 300 search evaluations no setting beat 0.2649
-   at n = 3 (adversary). A 'hi' tier is exploited by an under-predicted i* in M. Likely negative.
-5. ROSP re-optimization under the tightened analysis: running (rosp_params.json).
+   49-point grid) certifies 0.26641; the adversary reaches 0.2664 (tight). Jointly optimizing
+   (tau, gamma, delta) = (0.3522, 0.2911, 0.4508) with beta in {0.52 w.p. 0.638, 0.64 w.p. 0.183,
+   0.96 w.p. 0.180} certifies 0.26872 under both readings of k, and the adversary (n = 3, 4)
+   reaches 0.2687 (tight). random_beta.json.
+4. Tiered (value-aware) coins for ihat: NEGATIVE. The search at n = 3 found settings scoring 0.311,
+   but re-attacked at n = 4, 5 with fresh seeds they fall to 0.219 to 0.234, below Algorithm 1's
+   0.2649 (overfitting to n = 3). A 'hi' tier is exploited by an under-predicted i* in M.
+   tiered_cosp.json.
+5. ROSP re-optimized parameters (tau 0.3179, gamma 0.7169, delta 0.6386): verifier 0.23259
+   (paper parameters: 0.22224, paper claim 0.221); also 0.23263 at theta = 0.6226, where
+   r_theta <= c, so max{c, (1-eps)/(1+eps)} holds with no threshold window. Adversary (n = 3, 4, 5)
+   reaches 0.2326 (tight). rosp_params.json.
 6. COSP upper bound for consistent algorithms (open question in Karisani et al.): LP over a
    symmetric family where ihat may be over-predicted (secretary/upper_bound.py). z*(n) for
    n = 2..6: 0.5, 0.5, 0.5, 0.4583, 0.4333. These are upper bounds for this family only and are
