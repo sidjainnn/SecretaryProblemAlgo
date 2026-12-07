@@ -260,8 +260,22 @@ class ResidualModel:
     ratios: list            # sorted ratio arrays, one per bin (one for global)
     source: str
     upper: float = np.inf
+    cap_mode: str = "clip"  # "clip": values above the cap become the cap (a point mass at the cap);
+    #                         "condition": the distribution is conditioned on value <= cap
+
+    def _ratio_arrays(self, preds):
+        if self.kind == "residual_global":
+            return [self.ratios[0]] * len(preds)
+        k = np.clip(np.searchsorted(self.edges, preds, side="right") - 1, 0, len(self.ratios) - 1)
+        return [self.ratios[j] for j in k]
 
     def dists(self, preds: np.ndarray) -> list:
+        if self.cap_mode == "condition" and self.kind != "additive_binned" and self.upper < np.inf:
+            out = []
+            for p, r in zip(preds, self._ratio_arrays(preds)):
+                keep = r[r <= self.upper / p]
+                out.append(ScaledEmpirical(p, keep if len(keep) else r, np.inf if len(keep) else self.upper))
+            return out
         if self.kind == "additive_binned":
             k = np.clip(np.searchsorted(self.edges, preds, side="right") - 1, 0, len(self.ratios) - 1)
             return [ShiftedEmpirical(p, self.ratios[j], 1e-9, self.upper) for p, j in zip(preds, k)]
@@ -272,16 +286,17 @@ class ResidualModel:
 
 
 def fit_residual_model(actual: np.ndarray, pred: np.ndarray, kind: str, source: str,
-                       n_bins: int = 10, upper: float = np.inf) -> ResidualModel:
+                       n_bins: int = 10, upper: float = np.inf, cap_mode: str = "clip") -> ResidualModel:
     if kind == "additive_binned":
         ratio = np.asarray(actual, float) - np.asarray(pred, float)      # additive residuals
     else:
         ratio = np.asarray(actual, float) / np.asarray(pred, float)
     if upper < np.inf:
-        source += f"; values truncated at the known cap {upper:g}"
+        source += (f"; values truncated at the known cap {upper:g}" if cap_mode == "clip" else
+                   f"; distribution conditioned on value <= {upper:g}")
     if kind == "residual_global":
-        return ResidualModel(kind, np.array([]), [np.sort(ratio)], source, upper)
+        return ResidualModel(kind, np.array([]), [np.sort(ratio)], source, upper, cap_mode)
     edges = np.quantile(pred, np.linspace(0, 1, n_bins + 1))
     edges[0], edges[-1] = -np.inf, np.inf
     k = np.clip(np.searchsorted(edges, pred, side="right") - 1, 0, n_bins - 1)
-    return ResidualModel(kind, edges, [np.sort(ratio[k == j]) for j in range(n_bins)], source, upper)
+    return ResidualModel(kind, edges, [np.sort(ratio[k == j]) for j in range(n_bins)], source, upper, cap_mode)
