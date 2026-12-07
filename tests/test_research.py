@@ -45,3 +45,20 @@ def test_lp_never_worse_than_best_grid_point():
     for b in grid:
         det = certify({**P, "beta": float(b)}, "COSP", variant="tight_m1", T=10, large=(20, 60))[0].value
         assert v >= det - 1e-12
+
+
+def secretary_opt(n):
+    """Optimal P(hire best) in the classical secretary problem with n candidates."""
+    if n == 1:
+        return 1.0
+    return max((r - 1) / n * sum(1 / (j - 1) for j in range(r, n + 1)) if r > 1 else 1 / n
+               for r in range(1, n + 1))
+
+
+def test_upper_bound_lp_equals_secretary_on_n_minus_1():
+    """On this hard family the LP optimum equals the classical optimum with one fewer candidate:
+    consistency costs exactly one slot (ihat last), so the family cannot prove anything below 1/e."""
+    from secretary.upper_bound import solve
+    for n in (4, 5, 6, 7):
+        z, _, _ = solve(n)
+        assert z == pytest.approx(secretary_opt(n - 1), abs=1e-7)

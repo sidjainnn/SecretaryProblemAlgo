@@ -21,6 +21,10 @@ Labels: verifier = numerical enumeration of case formulas; adversary = exact eva
    reaches 0.2326 (tight). rosp_params.json.
 6. COSP upper bound for consistent algorithms (open question in Karisani et al.): LP over a
    symmetric family where ihat may be over-predicted (secretary/upper_bound.py). z*(n) for
-   n = 2..6: 0.5, 0.5, 0.5, 0.4583, 0.4333. These are upper bounds for this family only and are
-   still above 1/e; whether z*(n) drops below 1/e for larger n is not known yet. Next: larger n
-   (aggregate states), adaptive order, richer families.
+   n = 2..8: 0.5, 0.5, 0.5, 0.4583, 0.4333, 0.4278, 0.4143. NEGATIVE for this family: z*(n) equals
+   the classical secretary optimum with n - 1 candidates (checked n = 4..7 in tests), i.e. the
+   best algorithm puts ihat last and runs the optimal secretary rule on the rest; consistency
+   costs one slot and z*(n) -> 1/e. A COSP upper bound below 1/e needs a family where waiting for
+   ihat is costly, e.g. where accurate candidates other than ihat can be the best and must be
+   skipped while the history looks accurate, or where ihat's own error is only revealed by later
+   arrivals. That design is the next step.
