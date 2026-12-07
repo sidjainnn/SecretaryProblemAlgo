@@ -1,0 +1,38 @@
+{
+  "seed": 11,
+  "n": 50,
+  "instances": 20,
+  "runs": 10,
+  "errs": [
+    0.3,
+    0.7,
+    0.9,
+    1.5
+  ],
+  "algorithms": {
+    "fujii_yoshida": {
+      "theta": 0.646,
+      "tau": 0.313
+    },
+    "fujii_yoshida_refined": {
+      "theta": 0.646,
+      "tau": 0.313
+    },
+    "karisani_rosp": {
+      "theta": 0.63,
+      "tau": 0.33,
+      "gamma": 0.34,
+      "delta": 0.66
+    },
+    "karisani_cosp": {
+      "theta": 0.58,
+      "tau": 0.37,
+      "gamma": 0.27,
+      "delta": 0.46,
+      "beta": 0.64
+    }
+  },
+  "rows": 14400,
+  "runtime_s": 1.0184218883514404,
+  "git_rev": "5785614"
+}
