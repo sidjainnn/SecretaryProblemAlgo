@@ -70,17 +70,23 @@ class Objective:
             self.times = np.random.default_rng(seed).random((mc_samples, n))
 
     def ratio(self, v, vhat) -> float:
+        comps = getattr(self.alg, "components", None)
+        if comps is not None:
+            return sum(w * self._ratio(a, v, vhat) for a, w in zip(comps, self.alg.weights) if w > 0)
+        return self._ratio(self.alg, v, vhat)
+
+    def _ratio(self, alg, v, vhat) -> float:
         inst = Instance(v, vhat)
         if self.use_exact:
-            return exact(self.alg, inst).mean
-        fixed = self.alg.fixed_times(inst.vhat) if hasattr(self.alg, "fixed_times") else None
+            return exact(alg, inst).mean
+        fixed = alg.fixed_times(inst.vhat)
         tot = 0.0
         for t in self.times:
             if fixed:
                 t = t.copy()
                 for i, ti in fixed.items():
                     t[i] = ti
-            tot += run(self.alg, inst, t).expected_value
+            tot += run(alg, inst, t).expected_value
         return tot / len(self.times) / inst.v_star
 
     def __call__(self, x) -> float:
@@ -156,7 +162,9 @@ def search(alg: Algorithm, n: int, *, eps_lo=0.0, eps_hi=np.inf, theta=None, n_r
     out = SearchResult(best_f, v, vhat, inst.eps, "random+structured starts, Nelder-Mead",
                        obj.calls, time.perf_counter() - t0)
     if obj.use_exact:
-        out.recheck = {"method": "exact", "ratio": exact(alg, inst).mean}
+        out.recheck = {"method": "exact", "ratio": obj.ratio(v, vhat)}
+    elif getattr(alg, "components", None) is not None:
+        out.recheck = {"method": "CRN MC (mixture)", "ratio": obj.ratio(v, vhat)}
     else:
         e = monte_carlo(alg, inst, recheck_samples, seed + 10_000)
         out.recheck = {"method": f"fresh MC {recheck_samples}", "ratio": e.mean, "lo": e.lo, "hi": e.hi}
