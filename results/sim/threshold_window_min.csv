@@ -1,0 +1,5 @@
+algorithm,theta,n,eps,instance,min_ratio,claimed_bound_at_eps,consistency_term,method,seed
+fujii_yoshida,0.646,6,0.651,"threshold_window(n=6,theta=0.646,offset=0.005,kind=random)",0.36851766391053453,0.215,0.2113870381586917,exact,56
+fujii_yoshida_refined,0.646,2,0.6461,"threshold_window(n=2,theta=0.646,offset=0.0001,kind=hard)",0.2658167538816293,0.215,0.2149930137901707,exact,52
+karisani_rosp,0.63,3,0.6301,"threshold_window(n=3,theta=0.63,offset=0.0001,kind=random)",0.2278,0.22691859395129133,0.22691859395129133,exact,53
+karisani_cosp,0.58,2,0.5800999999999998,"threshold_window(n=2,theta=0.58,offset=0.0001,kind=random)",0.27,0.26574267451427136,0.26574267451427136,exact,52
