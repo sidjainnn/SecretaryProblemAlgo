@@ -17,8 +17,11 @@ Gates (each prints PASS, FAIL or SKIP with the reason):
       fresh-seed recheck for n = 20. SKIP if no bound is claimed.
   G4  consistency: if the plug-in sets consistent = True, ratio exactly 1 at eps = 0.
   WC  worst-case search (secretary.adversary) for n = 3..5, reported against the claimed bound.
-  ST  distribution-based plug-ins (stochastic_guarantee set): E[ALG]/E[max] >= the guarantee
-      within the 95% CI on several synthetic distribution families.
+  ST  distribution-based plug-ins (stochastic_guarantee or guarantee_for(n)): E[ALG]/E[max] >=
+      the guarantee within the 95% CI on the families in secretary/distfamilies.py (fresh-seed
+      10x recheck before a failure counts).
+  PB  predicted-prior plug-ins (maxprob_guarantee = (alpha, beta)): P(hire the best) >= alpha
+      with the true i.i.d. prior and >= beta with a wrong prior.
 Exit code 1 if any gate fails.
 """
 from __future__ import annotations
@@ -88,9 +91,16 @@ def g1(alg):
     return ("PASS" if worst < 1e-9 else "FAIL"), f"max |exact - formula| = {worst:.2e}"
 
 
+def _is_stochastic(alg):
+    return (getattr(alg, "stochastic_guarantee", None) is not None or hasattr(alg, "guarantee_for")
+            or getattr(alg, "maxprob_guarantee", None) is not None)
+
+
 def g2(alg):
-    if getattr(alg, "stochastic_guarantee", None) is not None:
-        return "SKIP", "distribution-based plug-in (see ST)"
+    if _is_stochastic(alg):
+        return "SKIP", "distribution-based plug-in (see ST / PB)"
+    if alg.breakpoints() is None:
+        return "SKIP", "threshold varies continuously in time: no exact evaluator"
     worst = 0.0
     for n in (3, 4, 5, 6):
         rng = np.random.default_rng(100 + n)
@@ -107,6 +117,8 @@ def g2(alg):
 
 
 def g3(alg):
+    if _is_stochastic(alg):
+        return "SKIP", "distribution-based plug-in (see ST / PB)"
     bound = _bound_fn(alg)
     if bound is None:
         return "SKIP", "no claimed bound for this plug-in"
@@ -127,7 +139,7 @@ def g3(alg):
 
 
 def g4(alg):
-    if not getattr(alg, "consistent", False):
+    if _is_stochastic(alg) or not getattr(alg, "consistent", False):
         return "SKIP", "plug-in does not claim consistency"
     bad = []
     for n in (2, 3, 5, 7):
@@ -139,8 +151,8 @@ def g4(alg):
 
 
 def wc(alg):
-    bound = _bound_fn(alg)
-    if bound is None or getattr(alg, "stochastic_guarantee", None) is not None:
+    bound = None if _is_stochastic(alg) else _bound_fn(alg)
+    if bound is None:
         return "SKIP", "no worst-case bound claimed"
     from .adversary import search
     res = []
@@ -153,26 +165,81 @@ def wc(alg):
     return ("FAIL" if bad else "PASS"), f"(n, worst found, bound there): {res}"
 
 
-def st(alg):
-    g = getattr(alg, "stochastic_guarantee", None)
-    if g is None:
-        return "SKIP", "not distribution-based"
+def st(alg, samples=4000):
+    if getattr(alg, "stochastic_guarantee", None) is None and not hasattr(alg, "guarantee_for"):
+        return "SKIP", "no E[ALG]/E[max] guarantee claimed"
+    from .distfamilies import validation_families
     out, bad = [], []
-    for fam_fn in getattr(alg, "check_families", None) or _default_families():
+    for fam_fn in getattr(alg, "check_families", None) or validation_families():
         fam = fam_fn()
-        r = stochastic(alg, fam, 4000, 3)
-        out.append((fam.name, round(r.ratio_to_emax, 4), round(r.hi, 4)))
+        g = alg.guarantee_for(fam.n) if hasattr(alg, "guarantee_for") else alg.stochastic_guarantee
+        r = stochastic(alg, fam, samples, 3)
+        out.append((fam.name, round(g, 4), round(r.ratio_to_emax, 4), round(r.hi, 4)))
         if r.hi < g:
-            bad.append(fam.name)
-    return ("FAIL" if bad else "PASS"), f"guarantee {g}; (family, E[ALG]/E[max], CI hi): {out}"
+            r2 = stochastic(alg, fam, 10 * samples, 12345)          # fresh-seed recheck
+            if r2.hi < g:
+                bad.append((fam.name, round(r2.ratio_to_emax, 4)))
+    if getattr(alg, "any_order", False):          # worst order for the tight example: X1 first
+        from .distfamilies import near_two_point
+        for p in (0.05, 0.01):
+            fam = near_two_point(p)
+            r = stochastic(_FixedOrder(alg), fam, samples * 5, 4)
+            out.append((fam.name + ", X1 first", 0.5, round(r.ratio_to_emax, 4), round(r.hi, 4)))
+            if r.hi < alg.stochastic_guarantee:
+                bad.append((fam.name + ", X1 first", round(r.ratio_to_emax, 4)))
+    return ("FAIL" if bad else "PASS"), f"(family, guarantee, E[ALG]/E[max], CI hi): {out}; failures {bad}"
 
 
-def _default_families():
-    return [lambda s=s, n=n: G.stochastic_from_dists(n, s, np.random.default_rng(int(10 * s) + n))
-            for n in (2, 10) for s in (0.3, 1.0)]
+class _FixedOrder:
+    """Wraps a plug-in so candidates arrive in index order (adversarial order for ST)."""
+
+    def __init__(self, alg):
+        self.alg, self.name = alg, alg.name + "_fixed_order"
+
+    def __getattr__(self, k):
+        return getattr(self.alg, k)
+
+    def fixed_times(self, vhat):
+        n = len(vhat)
+        return {i: (i + 1) / (n + 1) for i in range(n)}
+
+    def reset(self, vhat, dists=None):
+        return self.alg.reset(vhat, dists)
+
+    def step(self, i, t, v):
+        return self.alg.step(i, t, v)
 
 
-GATES = [("G1", g1), ("G2", g2), ("G3", g3), ("G4", g4), ("WC", wc), ("ST", st)]
+def pb(alg, samples=20000):
+    """P(hire the best) >= consistency alpha with the true prior, >= beta with a wrong prior
+    (i.i.d. families; predicted-prior plug-ins)."""
+    g = getattr(alg, "maxprob_guarantee", None)
+    if g is None:
+        return "SKIP", "no P(best) guarantee claimed"
+    from scipy import stats as S
+    from .core import Instance, run
+    alpha, beta = g
+    cases = [("true prior", S.expon(), S.expon(), alpha), ("true prior", S.uniform(0, 1), S.uniform(0, 1), alpha),
+             ("wrong prior", S.expon(), S.expon(scale=20), beta), ("wrong prior", S.uniform(0, 1), S.uniform(0, 0.01), beta)]
+    out, bad = [], []
+    for lab, true, pred, target in cases:
+        for n in (5, 30):
+            rng = np.random.default_rng(n)
+            a = type(alg)(alg.beta, prior=pred)
+            hits = 0.0
+            for _ in range(samples):
+                v = true.rvs(size=n, random_state=rng)
+                r = run(a, Instance(v, np.arange(1, n + 1, dtype=float)), rng.random(n))
+                hits += r.hire_probs[int(np.argmax(v))]
+            p = hits / samples
+            hi = p + 1.96 * math.sqrt(p * (1 - p) / samples)
+            out.append((lab, n, round(target, 4), round(p, 4)))
+            if hi < target:
+                bad.append((lab, n, p))
+    return ("FAIL" if bad else "PASS"), f"(case, n, guarantee, P(best)): {out}; failures {bad}"
+
+
+GATES = [("G1", g1), ("G2", g2), ("G3", g3), ("G4", g4), ("WC", wc), ("ST", st), ("PB", pb)]
 
 
 def run_all(alg, gates=None, verbose=True):
