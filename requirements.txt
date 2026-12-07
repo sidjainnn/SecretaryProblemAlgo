@@ -1,0 +1,8 @@
+numpy
+scipy
+matplotlib
+pytest
+pandas
+lightgbm
+openpyxl
+pillow
