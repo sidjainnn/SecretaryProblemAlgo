@@ -131,8 +131,10 @@ evaluator compute expectations exactly instead of sampling coin flips.
 
 - **Track A, random beta in COSP**: the paper leaves "a distribution over the arrival time of
   î" as future work. Search over beta distributions with the verifier; report whether any beats 0.262.
-- **Track B, smarter switching**: the max-error eps means one bad prediction among hundreds
-  kills consistency. On real data Algorithm 1 switched in 93 to 100% of batches. Candidate
+- **Track B, smarter switching**: because eps is the max error, one bad prediction among
+  hundreds triggers the switch. On real data Algorithm 1 switched in 93 to 100% of batches.
+  The mentor's view: switching is not bad in itself (with a weak predictor it is the right
+  call), so first find out WHY it switches (see "Mentor direction" below) before changing it. Candidate
   ideas: switch only on errors that could matter (î, or candidates able to beat î), gradual
   trust decay, per-candidate tolerance from conformal intervals. Every variant must keep a
   provable robustness floor. A naive "only candidates that could beat î" rule already failed
@@ -142,6 +144,57 @@ evaluator compute expectations exactly instead of sampling coin flips.
   empirical threshold, which the mentor rejected. Fix: give each candidate its own distribution
   from the predictor's residuals (or quantile intervals), so prophet and the learning-augmented
   algorithms use the same prediction model.
+
+## Mentor direction (Prof. Musco, December 2026): do these first on real data
+
+1. **Test prophet properly.** Prophet algorithms assume each candidate's value comes from a
+   KNOWN distribution. Build one per candidate from the predictor's residuals on training
+   data (value = prediction x residual drawn from the training error distribution), or from
+   quantile-regression intervals. Report where every distribution came from. One pooled
+   threshold from past batches is not acceptable.
+2. **Test a better predictor.** Run the same batches with predictors of increasing quality
+   (weak baseline, LightGBM, and a stronger model where data allows) and report how each
+   algorithm's ratio and switch rate change with predictor quality.
+3. **Analyze the switching.** For every run where Algorithm 1 switches, log:
+   - when it switched (arrival time t_M, and whether î had arrived yet)
+   - the candidate that triggered it: its true value, its rank in the batch, its prediction,
+     its error, and whether it could have beaten î (v_i > v̂_î / (1 + theta))
+   - what the algorithm hired afterwards, and what it would have hired without switching
+   Summarize: share of switches triggered by high-value vs low-value candidates (e.g. top 10%
+   of the batch vs the rest), and whether switching helped or hurt the ratio in each group.
+4. **Framing:** a high switch rate is not a failure by itself. A switch triggered by a
+   low-value candidate is probably unnecessary; one triggered by a high-value candidate may be
+   exactly right. Report both, without calling either good or bad until the numbers say so.
+
+## Switch log schema (shared by every session and every algorithm)
+
+Every run of an algorithm that can switch modes writes one row with these fields, so synthetic
+and real-data results can be compared directly:
+
+| field | meaning |
+|---|---|
+| run_id, algorithm, params, dataset_or_generator, batch_id, n, eps, seed | identify the run |
+| switched | 0/1 |
+| t_switch | arrival time t_M of the triggering candidate (empty if no switch) |
+| ihat_arrived_before_switch | 0/1 |
+| trigger_idx, trigger_value, trigger_pred | the candidate that caused the switch |
+| trigger_rank | 1 = most valuable in the instance or batch |
+| trigger_top10 | 0/1: trigger is in the top 10% by true value |
+| trigger_error | abs(1 - pred/value) |
+| trigger_could_beat_ihat | 0/1: trigger_value > pred(î) / (1 + theta) |
+| hired_idx, hired_value, ratio | outcome (expected values where the algorithm randomizes) |
+| ratio_without_switch | ratio if the algorithm had stayed in prediction mode |
+
+Write rows to results/switch_log/*.csv. Never call a switch good or bad in code or reports
+unless ratio vs ratio_without_switch shows it.
+
+## Who owns which files (parallel sessions)
+
+- Session "phase1-simulator": secretary/**, tests/**, experiments/sim_*.py, results/sim/**
+- Session "musco-explorations": secretary_batches.py, experiments/real_data/**, results/real_data/**
+- Both may append to results/switch_log/ with their own file prefix (sim_ or real_).
+- Neither session edits CLAUDE.md, README.md or the other session's files. Changes to shared
+  files go through the user.
 
 ## Reporting rules
 
