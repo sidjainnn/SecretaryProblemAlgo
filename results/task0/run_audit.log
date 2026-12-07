@@ -1,0 +1,47 @@
+   dataset algorithm  slide  ratio_of_sums  ratio_of_sums_lo  ratio_of_sums_hi  mean_batch_ratio  p_best
+0      llm      alg1   0.67          0.614             0.584             0.643             0.619   0.346
+1      llm     blind   0.24          0.236             0.218             0.253             0.241   0.004
+2      llm    dynkin   0.64          0.590             0.567             0.613             0.594   0.358
+3      llm   prophet   0.47          0.483             0.445             0.522             0.432   0.357
+4  markets      alg1   0.66          0.662             0.618             0.705             0.662   0.343
+5  markets     blind   0.73          0.730             0.718             0.742             0.730   0.033
+6  markets    dynkin   0.63          0.638             0.595             0.681             0.638   0.387
+7  markets   prophet   0.47          0.491             0.457             0.524             0.485   0.419
+    dataset algorithm                        order  ratio_of_sums  mean_batch_ratio  p_best  zero_hire_share  order_noise_sd
+0       llm      alg1                   as in data          0.675             0.683   0.383            0.250             NaN
+1       llm      alg1  expected over random orders          0.612             0.613   0.365              NaN           0.040
+2       llm     blind                   as in data          0.190             0.197   0.000            0.000             NaN
+3       llm     blind  expected over random orders          0.190             0.197   0.000              NaN             NaN
+4       llm    dynkin                   as in data          0.618             0.625   0.358            0.317             NaN
+5       llm    dynkin  expected over random orders          0.586             0.588   0.368              NaN           0.042
+6       llm   prophet                   as in data          0.448             0.398   0.350            0.600             NaN
+7       llm   prophet  expected over random orders          0.447             0.398   0.349              NaN             NaN
+8   markets      alg1                   as in data          0.590             0.590   0.303            0.389             NaN
+9   markets      alg1  expected over random orders          0.663             0.663   0.350              NaN           0.062
+10  markets     blind                   as in data          0.716             0.717   0.000            0.000             NaN
+11  markets     blind  expected over random orders          0.716             0.717   0.000              NaN             NaN
+12  markets    dynkin                   as in data          0.586             0.585   0.352            0.407             NaN
+13  markets    dynkin  expected over random orders          0.624             0.624   0.368              NaN           0.064
+14  markets   prophet                   as in data          0.450             0.444   0.370            0.556             NaN
+15  markets   prophet  expected over random orders          0.451             0.444   0.390              NaN             NaN
+   dataset  batches    n  within90_mean  within95_mean  batches_with_tied_max
+0      llm      120  500          1.875       1.508333                     14
+1  markets       54  100          8.500       4.574074                      0
+{
+ "llm_hours_total": 168,
+ "llm_hours_kept": 168,
+ "llm_hours_dropped_lt500": 0,
+ "llm_test_hours_total": 120,
+ "llm_test_hours_kept": 120,
+ "llm_sampled_per_hour_min_median_max": [
+  712,
+  1699,
+  2685
+ ],
+ "manifold_batches_per_cohort": {
+  "2025-Q2": 12,
+  "2025-Q3": 32,
+  "2025-Q4": 34,
+  "2026-Q1": 20
+ }
+}
