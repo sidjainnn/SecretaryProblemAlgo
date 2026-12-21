@@ -5,6 +5,7 @@ from .karisani import Karisani
 from .prophet import Prophet, median_of_max
 from .prophet_variants import HalfEmax, ProphetSecretaryEHLM, ProphetSecretarySingle, RobustProphet
 from .predicted_prior import PredictedPriorMaxProb
+from .ordinal_class import OrdinalClassRule
 
 
 def learning_augmented():
