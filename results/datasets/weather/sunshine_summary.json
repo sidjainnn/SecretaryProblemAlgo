@@ -1,0 +1,56 @@
+{
+  "validation": {
+    "name": "weather",
+    "rows": 7084,
+    "batches": 506,
+    "test_batches": 197,
+    "history_batches": 309,
+    "n_min_median_max": [
+      14,
+      14,
+      14
+    ],
+    "predictors": [
+      "climatology",
+      "persist",
+      "forecast_lead",
+      "forecast_lead_cap7",
+      "forecast_1day"
+    ],
+    "missing_pred_share": {
+      "climatology": 0.0,
+      "persist": 0.0,
+      "forecast_lead": 0.0,
+      "forecast_lead_cap7": 0.0,
+      "forecast_1day": 0.0
+    },
+    "batches_with_near_tied_max": 0.0,
+    "order": "chronological"
+  },
+  "value_changes": {
+    "kelvin_shift": false,
+    "tie_breaking": "break_ties(scale=1e-6, rng=default_rng(seed)) on every value",
+    "share_batches_with_ties": 0.007905138339920948,
+    "share_batches_with_tied_max": 0.0,
+    "dropped_windows": {
+      "missing_value": 0,
+      "zero_sunshine": 214
+    },
+    "prediction_floor_h": 0.1,
+    "share_rows_prediction_floored": {
+      "climatology": 0.0,
+      "persist": 0.015810276679841896,
+      "forecast_lead": 0.004799548277809147,
+      "forecast_lead_cap7": 0.009175607001693958,
+      "forecast_1day": 0.019762845849802372
+    }
+  },
+  "shape_summary": {
+    "n": 14.0,
+    "second_over_best": 0.9966,
+    "n_within_90": 10.0,
+    "n_within_95": 8.0,
+    "mean_over_max": 0.8878,
+    "dynkin_exact_ratio": 0.6297
+  }
+}
