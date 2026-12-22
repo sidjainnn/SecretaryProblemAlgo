@@ -1,0 +1,11 @@
+plug-in: chen_tang_two_smooth  params: {'c': 0.41421356237309515, 'r': 0.30607644159, 'theta': 0.5313039392742025, 'taus': 'Appendix B.1'}
+G1: SKIP  not a cutoff rule
+G2: PASS  max |MC - exact| / se = 1.04
+G3: PASS  min exact margin 0.0000; failures []
+G4: PASS  eps = 0 ratios != 1: []
+WC: PASS  (n, worst found, bound there): [(3, 0.3061, 0.3061), (4, 0.3061, 0.3061), (5, np.float64(0.3061), 0.3061)]
+ST: SKIP  no E[ALG]/E[max] guarantee claimed
+PB: SKIP  no P(best) guarantee claimed
+PBR: SKIP  no P(hire the best) robustness claimed
+WCP: SKIP  no P(hire the best) robustness claimed
+exit 0
