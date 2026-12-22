@@ -18,6 +18,7 @@ from ..core import Algorithm
 
 class FujiiYoshida(Algorithm):
     can_switch = True
+    consistent = True
 
     def __init__(self, theta=0.646, tau=0.313, name="fujii_yoshida"):
         self.theta, self.tau, self.name = theta, tau, name

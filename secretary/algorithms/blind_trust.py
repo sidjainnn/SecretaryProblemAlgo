@@ -6,6 +6,7 @@ from ..core import Algorithm
 
 class BlindTrust(Algorithm):
     name = "blind_trust"
+    consistent = True
 
     def reset(self, vhat, dists=None):
         self.ihat = int(np.argmax(vhat))

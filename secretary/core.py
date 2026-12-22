@@ -100,6 +100,10 @@ class Algorithm:
     can_switch: bool = False
     #: theta used for the switch-log field trigger_could_beat_ihat (None if no switching)
     theta: Optional[float] = None
+    #: True if the source claims ratio 1 at eps = 0 (gate 4 applies)
+    consistent: bool = False
+    #: for distribution-based algorithms: the claimed E[ALG]/E[max] guarantee (None otherwise)
+    stochastic_guarantee: Optional[float] = None
 
     def params(self) -> dict:
         return {}

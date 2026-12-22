@@ -24,9 +24,15 @@ from ..core import Algorithm
 class Karisani(Algorithm):
     can_switch = True
 
-    def __init__(self, theta, tau, gamma, delta, beta=None, name=None):
+    def __init__(self, theta, tau, gamma, delta, beta=None, name=None, force_secretary=False):
+        """force_secretary=True is an ablation (Task 1), not the paper's algorithm: the algorithm
+        starts in secretary mode at time 0 and never trusts the predictions (î still gets the
+        delta coin, since no candidate triggered a switch)."""
         self.theta, self.tau, self.gamma, self.delta, self.beta = theta, tau, gamma, delta, beta
-        self.name = name or ("karisani_cosp" if beta is not None else "karisani_rosp")
+        self.force_secretary = force_secretary
+        self.consistent = not force_secretary
+        default = "karisani_cosp" if beta is not None else "karisani_rosp"
+        self.name = name or (default + ("_forced_secretary" if force_secretary else ""))
 
     @classmethod
     def cosp(cls):
@@ -40,6 +46,8 @@ class Karisani(Algorithm):
         d = {"theta": self.theta, "tau": self.tau, "gamma": self.gamma, "delta": self.delta}
         if self.beta is not None:
             d["beta"] = self.beta
+        if self.force_secretary:
+            d["force_secretary"] = True
         return d
 
     def fixed_times(self, vhat):
@@ -53,8 +61,8 @@ class Karisani(Algorithm):
     def reset(self, vhat, dists=None):
         self.vhat = np.asarray(vhat, dtype=float)
         self.ihat = int(np.argmax(self.vhat))
-        self.secretary = False
-        self.t_M = None
+        self.secretary = self.force_secretary
+        self.t_M = 0.0 if self.force_secretary else None
         self.trigger = None
         self.seen = -np.inf
 
