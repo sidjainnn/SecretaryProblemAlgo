@@ -1,0 +1,17 @@
+variant,zone,split,batches,floored,tied
+main,CAPITL,history,713,0,58
+main,CAPITL,test,719,0,108
+main,LONGIL,history,709,0,47
+main,LONGIL,test,724,0,85
+main,NYC,history,724,0,78
+main,NYC,test,723,0,98
+main,WEST,history,682,0,82
+main,WEST,test,709,0,106
+floor=1.0,CAPITL,history,726,13,62
+floor=1.0,CAPITL,test,727,9,111
+floor=1.0,LONGIL,history,726,17,59
+floor=1.0,LONGIL,test,727,3,86
+floor=1.0,NYC,history,726,3,79
+floor=1.0,NYC,test,727,4,100
+floor=1.0,WEST,history,726,67,98
+floor=1.0,WEST,test,727,31,116

@@ -1,0 +1,20 @@
+{
+  "mode": "floor at 1.0",
+  "zone_days_in_period": 5844,
+  "zone_days_dropped_dst": 32,
+  "zone_days_dropped_incomplete": 0,
+  "zone_days_with_nonpositive_price": 109,
+  "share_24h_zone_days_with_nonpositive_price": 0.018754301445285615,
+  "zone_days_dropped_nonpositive": 0,
+  "share_hours_floored": 0.0017850997935306263,
+  "share_batches_floored": 0.025292498279421885,
+  "share_batches_tie_jitter": 0.1223331039229181,
+  "share_rows_tie_jitter": 0.1223331039229181,
+  "predictions_nonpositive": "floored at 1.0",
+  "share_pred_nan_test": {
+    "persist": 0.00011462631820265933,
+    "seasonal": 0.0,
+    "dayahead": 0.0,
+    "lgbm": 0.0
+  }
+}
