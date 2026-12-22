@@ -1,0 +1,156 @@
+{
+  "name": "renewables_solar",
+  "kind": "solar",
+  "description": "Elia Belgium solar output; one batch = one local day (Europe/Brussels); candidates = daylight quarter-hours only: measured > 0 and day-ahead (6 PM) forecast > 0; decision = the one quarter-hour at which to sell.",
+  "value_definition": "Belgium total photovoltaic output (region 'Belgium'), measured and upscaled, MW, quarter-hour average; ties (if any) broken with break_ties (relative noise < 1e-6)",
+  "order": "chronological",
+  "sources": [
+    {
+      "url": "https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods032/exports/csv?select=datetime%2Cmeasured%2Cmostrecentforecast%2Cdayaheadforecast%2Cdayahead11hforecast%2Cweekaheadforecast%2Cdayaheadconfidence10%2Cdayaheadconfidence90&where=datetime%3E%3D%222021-12-31T23%3A00%3A00%2B00%3A00%22+and+datetime%3C%222022-12-31T23%3A00%3A00%2B00%3A00%22+and+region%3D%22Belgium%22&timezone=UTC&order_by=datetime&delimiter=%3B",
+      "downloaded": "2026-12-22",
+      "file": "data/raw/renewables/ods032_solar_2022.csv",
+      "sha256": "246765b532fbc3efdef049b63be0c278a2eedf3ebedb6dbad0465d71c1407180"
+    },
+    {
+      "url": "https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods032/exports/csv?select=datetime%2Cmeasured%2Cmostrecentforecast%2Cdayaheadforecast%2Cdayahead11hforecast%2Cweekaheadforecast%2Cdayaheadconfidence10%2Cdayaheadconfidence90&where=datetime%3E%3D%222022-12-31T23%3A00%3A00%2B00%3A00%22+and+datetime%3C%222023-12-31T23%3A00%3A00%2B00%3A00%22+and+region%3D%22Belgium%22&timezone=UTC&order_by=datetime&delimiter=%3B",
+      "downloaded": "2026-12-22",
+      "file": "data/raw/renewables/ods032_solar_2023.csv",
+      "sha256": "c36f7e04e7375c90fb49962f493ffe6a2a199e43e816f32e1e056caf0edaa77f"
+    },
+    {
+      "url": "https://opendata.elia.be/api/explore/v2.1/catalog/datasets/ods032/exports/csv?select=datetime%2Cmeasured%2Cmostrecentforecast%2Cdayaheadforecast%2Cdayahead11hforecast%2Cweekaheadforecast%2Cdayaheadconfidence10%2Cdayaheadconfidence90&where=datetime%3E%3D%222023-12-31T23%3A00%3A00%2B00%3A00%22+and+datetime%3C%222024-12-31T23%3A00%3A00%2B00%3A00%22+and+region%3D%22Belgium%22&timezone=UTC&order_by=datetime&delimiter=%3B",
+      "downloaded": "2026-12-22",
+      "file": "data/raw/renewables/ods032_solar_2024.csv",
+      "sha256": "407154ef365dc671a619cb9f41df3233dc47bc8743378af7800d76dec910b5f2"
+    }
+  ],
+  "predictors": {
+    "persist": {
+      "description": "measured at the same local quarter-hour yesterday (NaN if yesterday is not a 96-quarter day)",
+      "kind": "rule",
+      "trained_on": "none",
+      "train_end": null,
+      "known_at_decision": true
+    },
+    "weekahead": {
+      "description": "Elia week-ahead forecast (weekaheadforecast); the portal gives no issue time, its horizon is longer than the day-ahead",
+      "kind": "external",
+      "known_at_decision": true
+    },
+    "dayahead": {
+      "description": "Elia day-ahead forecast published at 6 PM (Brussels) the day before (dayaheadforecast, labelled 'Day-ahead 6PM forecast')",
+      "kind": "external",
+      "known_at_decision": true
+    },
+    "lgbm": {
+      "description": "LightGBM on history candidate rows: measured ~ dayahead, weekahead, persist, quarter, month",
+      "kind": "fitted",
+      "trained_on": "history",
+      "train_end": "2024-01-01",
+      "params": {
+        "n_estimators": 400,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "min_child_samples": 50,
+        "subsample": 1.0,
+        "colsample_bytree": 1.0,
+        "deterministic": true,
+        "force_row_wise": true,
+        "n_jobs": 1,
+        "random_state": 0,
+        "verbose": -1
+      },
+      "known_at_decision": true
+    },
+    "intraday": {
+      "description": "Elia most-recent forecast (mostrecentforecast). Top rung of the quality ladder only: not available at decision time for later quarters (it is updated during the day).",
+      "kind": "external",
+      "known_at_decision": false
+    }
+  },
+  "split_rule": "history = local days before 2024-01-01, test = 2024",
+  "batch_stats": {
+    "days_total": 1096,
+    "days_dropped_dst": 6,
+    "days_dropped_incomplete": 0,
+    "share_96q_rows_daylight": 0.5133887614678899,
+    "days_dropped_lt2_daylight": 0,
+    "batches": 1090,
+    "history_batches": 726,
+    "test_batches": 364,
+    "n_min_median_max": [
+      31,
+      49.0,
+      68
+    ]
+  },
+  "value_changes": {
+    "tied_batches": 1,
+    "share_batches_with_ties": 0.0009174311926605505,
+    "how": "break_ties(values, default_rng(seed)) on the whole batch, only for batches with tied measured values; measured_mw keeps the raw value"
+  },
+  "prediction_nan": {
+    "persist": {
+      "share_rows_missing_in_source": 0.0057147111930157665,
+      "share_rows_set_nan_because_le_0": 0.0024012955827330093
+    },
+    "weekahead": {
+      "share_rows_missing_in_source": 0.00217791924945552,
+      "share_rows_set_nan_because_le_0": 1.8614694439790772e-05
+    },
+    "dayahead": {
+      "share_rows_missing_in_source": 0.0,
+      "share_rows_set_nan_because_le_0": 0.0
+    },
+    "lgbm": {
+      "share_rows_missing_in_source": 0.0,
+      "share_rows_set_nan_because_le_0": 0.00040952327767539696
+    },
+    "intraday": {
+      "share_rows_missing_in_source": 0.0,
+      "share_rows_set_nan_because_le_0": 0.0
+    }
+  },
+  "issue_times": "No issue timestamps in the data. Elia definitions: day-ahead 6 PM forecast is published at 18:00 the day before (dayahead11h at 11:00, kept as metadata column dayahead11h_mw); week-ahead is published days ahead; most-recent is the latest intraday update, so it is not known at day start.",
+  "seed": 0,
+  "notes": "n varies by season (daylight length).",
+  "validation": {
+    "name": "renewables_solar",
+    "rows": 53721,
+    "batches": 1090,
+    "test_batches": 364,
+    "history_batches": 726,
+    "n_min_median_max": [
+      31,
+      49,
+      68
+    ],
+    "predictors": [
+      "persist",
+      "weekahead",
+      "dayahead",
+      "lgbm",
+      "intraday"
+    ],
+    "missing_pred_share": {
+      "persist": 0.008116006775748776,
+      "weekahead": 0.002196533943895311,
+      "dayahead": 0.0,
+      "lgbm": 0.00040952327767539696,
+      "intraday": 0.0
+    },
+    "batches_with_near_tied_max": 0.0,
+    "order": "chronological"
+  },
+  "config": {},
+  "runtime_s": 21.4,
+  "git_commit": "975336c27bdbaebb0518722d09471e523042e596",
+  "shape_summary": {
+    "n": 49.0,
+    "second_over_best": 0.9944,
+    "n_within_90": 8.0,
+    "n_within_95": 5.0,
+    "mean_over_max": 0.5077,
+    "dynkin_exact_ratio": 0.6273
+  }
+}
