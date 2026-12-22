@@ -1,0 +1,6 @@
+league,test_matches,mean_value,share_of_weekly_best,median_rel_err_league_avg,median_rel_err_poisson,median_rel_err_odds_open,median_rel_err_pinnacle,median_rel_err_odds_close,median_rel_err_pinnacle_close
+D1,1223,12.7122,0.2483,0.2321,0.2266,0.2248,0.2275,0.2291,0.2274
+E0,1520,11.9414,0.2138,0.2504,0.2301,0.2391,0.2368,0.2382,0.2383
+F1,1428,11.472,0.1517,0.224,0.2357,0.2352,0.2351,0.2317,0.2333
+I1,1519,11.7643,0.2207,0.2338,0.2392,0.2423,0.2431,0.2358,0.2359
+SP1,1520,10.6349,0.1655,0.2378,0.2472,0.258,0.2562,0.2595,0.2595
