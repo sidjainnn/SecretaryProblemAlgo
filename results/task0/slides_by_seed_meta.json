@@ -1,0 +1,10 @@
+{
+  "script": "secretary_batches.py (unmodified, imported)",
+  "script_sha256": "a705de5597972b2f46d553c4f0e7fd00412ad402ee95b612099b965eec2a292b",
+  "manifold_zip_sha256": "844a6302e060620e84c9828323560a46ff6c9b9fb31f499c868577f26e5f890a",
+  "azure_csv_size": 1135195393,
+  "seeds": [
+    1,
+    20
+  ]
+}

@@ -1,0 +1,3 @@
+dataset,batches,n,within90_mean,within95_mean,batches_with_tied_max
+llm,120,500,1.875,1.5083333333333333,14
+markets,54,100,8.5,4.574074074074074,0
