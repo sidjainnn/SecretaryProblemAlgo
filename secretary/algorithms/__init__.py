@@ -6,6 +6,15 @@ from .prophet import Prophet, median_of_max
 from .prophet_variants import HalfEmax, ProphetSecretaryEHLM, ProphetSecretarySingle, RobustProphet
 from .predicted_prior import PredictedPriorMaxProb
 from .ordinal_class import OrdinalClassRule
+from .toptwo import TopTwo
+from .chen_tang import (ChenTangTwo, ChenTangTwoSmooth, ChenTangSingle, ChenTangSingleSmooth,
+                        ChenTangDeterministic, ChenTangDeterministicSmooth)
+
+
+def new_papers():
+    """Balkanski et al. (arXiv 2612.13514) and Chen and Tang (arXiv 2612.14669) plug-ins."""
+    return [TopTwo(), ChenTangTwo(), ChenTangTwoSmooth(), ChenTangSingle(), ChenTangSingleSmooth(),
+            ChenTangDeterministic(), ChenTangDeterministicSmooth()]
 
 
 def learning_augmented():

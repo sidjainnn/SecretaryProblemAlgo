@@ -1,0 +1,11 @@
+plug-in: chen_tang_two  params: {'c': 0.41421356237309515, 'taus': 'Appendix B.1 (20 values, then 0.2)'}
+G1: SKIP  not a cutoff rule
+G2: PASS  max |MC - exact| / se = 1.26
+G3: PASS  min exact margin 0.1144; failures []
+G4: PASS  eps = 0 ratios != 1: []
+WC: PASS  (n, worst found, bound there): [(3, 0.319, 0.3061), (4, 0.3709, 0.3061), (5, np.float64(0.3675), 0.3061)]
+ST: SKIP  no E[ALG]/E[max] guarantee claimed
+PB: SKIP  no P(best) guarantee claimed
+PBR: PASS  378 instances, n = 2..7, claim 0.30607644159: min exact P(best) 0.306076 (spikes(n=3,k=1)); failures []
+WCP: PASS  claim 0.30607644159; (n, worst P(best) found): [(3, 0.3060764416), (4, 0.3060764416)]
+exit 0

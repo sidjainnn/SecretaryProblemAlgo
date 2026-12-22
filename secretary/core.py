@@ -84,6 +84,33 @@ class Instance:
         vh = self.vhat[self.i_hat]
         return float(max(1.0 - vh / self.v_star, vh / self.v[self.i_hat] - 1.0))
 
+    def top_predicted(self, k: int) -> np.ndarray:
+        """Indices of the k largest predictions, largest first (predictions are distinct, so
+        Chen and Tang's arbitrary tie-breaking never arises)."""
+        return np.argsort(-self.vhat, kind="stable")[:max(0, min(k, self.n))]
+
+    def eps_k(self, k: int) -> float:
+        """Chen and Tang (arXiv 2612.14669), Definition 2.4, eq. (2): the error of the top-k
+        predictions,
+            eps_k = max{ max_{i <= k} |1 - vhat_i / v_i|,  max_{i > k} (1 - vhat_k / v_i)_+ },
+        where candidates are relabeled so vhat_1 > vhat_2 > ..., x_+ = max{x, 0} and a maximum
+        over an empty set is 0. The first term is the error of the supplied values; the second is
+        how far an unpredicted candidate rises above the smallest supplied prediction.
+        eps_k = 0 exactly when the top-k predictions are correct (Definition 2.1).
+        Special cases: eps_n = eps (eq. (4)); eps_1 = eps_refined (eq. (3), the Fujii-Yoshida
+        Section 6.1 error); eps_d <= eps_k for d <= k (Proposition 2.6).
+        k larger than n is treated as k = n."""
+        if k < 1:
+            raise ValueError("eps_k needs k >= 1")
+        order = np.argsort(-self.vhat, kind="stable")
+        k = min(k, self.n)
+        top, rest = order[:k], order[k:]
+        supplied = float(np.max(np.abs(1.0 - self.vhat[top] / self.v[top])))
+        if len(rest) == 0:
+            return supplied
+        rise = float(np.max(1.0 - self.vhat[order[k - 1]] / self.v[rest]))
+        return max(supplied, rise, 0.0)
+
 
 class Algorithm:
     """Plug-in interface.
@@ -104,6 +131,9 @@ class Algorithm:
     consistent: bool = False
     #: for distribution-based algorithms: the claimed E[ALG]/E[max] guarantee (None otherwise)
     stochastic_guarantee: Optional[float] = None
+    #: claimed robustness in the probability sense: P(hire the true best) >= this on EVERY
+    #: instance (gate PBR). None if the source makes no such claim.
+    pbest_robustness: Optional[float] = None
 
     def params(self) -> dict:
         return {}

@@ -1,0 +1,11 @@
+plug-in: toptwo  params: {'tau_O': 0.5, 'tau_gamma': 0.25, 'tau_H': 'Table 1, then 1/4'}
+G1: SKIP  not a cutoff rule
+G2: PASS  max |MC - exact| / se = 1.83
+G3: PASS  min exact margin 0.0701; failures []
+G4: PASS  eps = 0 ratios != 1: []
+WC: PASS  (n, worst found, bound there): [(3, 0.3073, 0.306), (4, np.float64(0.3136), 0.306), (5, np.float64(0.3119), 0.306)]
+ST: SKIP  no E[ALG]/E[max] guarantee claimed
+PB: SKIP  no P(best) guarantee claimed
+PBR: PASS  378 instances, n = 2..7, claim 0.306: min exact P(best) 0.306076 (spikes(n=7,k=5)); failures []
+WCP: PASS  claim 0.306; (n, worst P(best) found): [(3, 0.306076437), (4, 0.306076437)]
+exit 0

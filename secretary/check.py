@@ -22,6 +22,15 @@ Gates (each prints PASS, FAIL or SKIP with the reason):
       10x recheck before a failure counts).
   PB  predicted-prior plug-ins (maxprob_guarantee = (alpha, beta)): P(hire the best) >= alpha
       with the true i.i.d. prior and >= beta with a wrong prior.
+  PBR plug-ins claiming robustness in probability (pbest_robustness = r; Chen and Tang
+      arXiv 2612.14669, Balkanski et al. arXiv 2612.13514): exact P(hire the best) >= r on every
+      generated instance, n = 2..7 (generator families, spike instances with exact top
+      predictions, random exact-prediction patterns).
+  WCP worst-case search on P(hire the best) (secretary.adversary, objective "pbest", exact,
+      zero-error snapping), n = 3, 4, reported against pbest_robustness.
+The exact evaluator is evaluate.exact when its enumeration is small, otherwise the memoized
+adversary.exact_dp (same quantity; the two agree to 1e-15 in tests/test_new_papers.py). Rules
+with many breakpoints (the sentinel thresholds) need exact_dp.
 Exit code 1 if any gate fails.
 """
 from __future__ import annotations
@@ -37,7 +46,7 @@ import numpy as np
 from . import generators as G
 from .algorithms import Dynkin, Karisani
 from .core import Instance
-from .evaluate import cutoff_expected, exact, monte_carlo, stochastic
+from .evaluate import cutoff_expected, exact as _exact_enum, monte_carlo, stochastic
 
 PRESETS = {
     "dynkin": lambda: Dynkin(),
@@ -46,6 +55,35 @@ PRESETS = {
 }
 NEEDS_ERR_BELOW_1 = {"hard_underpredicted_best", "fy_adversarial"}
 ERRS = [0.0, 0.1, 0.3, 0.5, 0.6, 0.65, 0.7, 0.9, 0.99, 1.5, 3.0]
+
+
+ENUM_LIMIT = 200_000
+# inside the worst-case search the objective is evaluated thousands of times: past this size the
+# memoized exact_dp (equal to enumeration to 1e-15, tests/test_new_papers.py) is much faster
+WC_ENUM_LIMIT = 5_000
+
+
+def _enum_cost(alg, n: int) -> int:
+    """Number of runs evaluate.exact needs: C(m + R - 1, R - 1) * m!."""
+    fixed = alg.fixed_times(np.arange(1.0, n + 1.0))
+    bps = alg.breakpoints() or []
+    R = len(set([b for b in bps if 0 < b < 1] + list(fixed.values()))) + 1
+    m = n - len(fixed)
+    return math.comb(m + R - 1, R - 1) * math.factorial(m)
+
+
+class _DPEstimate:
+    def __init__(self, mean, p_best):
+        self.mean, self.p_best = mean, p_best
+
+
+def exact(alg, inst):
+    """Exact E[ALG]/v* (.mean) and P(hire the best) (.p_best): evaluate.exact when cheap,
+    adversary.exact_dp otherwise."""
+    if _enum_cost(alg, inst.n) <= ENUM_LIMIT:
+        return _exact_enum(alg, inst)
+    from .adversary import exact_dp
+    return _DPEstimate(*exact_dp(alg, inst))
 
 
 def load(spec: str, kwargs: dict | None = None):
@@ -158,7 +196,8 @@ def wc(alg):
     res = []
     for n in (3, 4, 5):
         r = search(alg, n, theta=getattr(alg, "theta", None), n_random=200, n_structured=40,
-                   n_polish=4, maxiter=300, seed=n)
+                   n_polish=4, maxiter=300, seed=n,
+                   exact_fn="enum" if _enum_cost(alg, n) <= WC_ENUM_LIMIT else "dp")
         inst = Instance(r.v, r.vhat)
         res.append((n, round(r.recheck["ratio"], 4), round(bound(inst), 4)))
     bad = [x for x in res if x[1] < x[2] - 1e-9]
@@ -239,7 +278,76 @@ def pb(alg, samples=20000):
     return ("FAIL" if bad else "PASS"), f"(case, n, guarantee, P(best)): {out}; failures {bad}"
 
 
-GATES = [("G1", g1), ("G2", g2), ("G3", g3), ("G4", g4), ("WC", wc), ("ST", st), ("PB", pb)]
+def _pbr_instances(n, seed, reps=3):
+    """Generator families at every error level, plus two structured families aimed at rules
+    that test v_i = vhat_i exactly: (a) spikes: the two top predictions exact, a random nonempty
+    set of other candidates raised above every prediction, the rest accurate or random;
+    (b) random patterns: each prediction exact with probability 1/2, otherwise off by a factor
+    in [0.2, 5]."""
+    yield from _instances(n, seed, reps=1)
+    rng = np.random.default_rng(seed + 1)
+    made = 0
+    while made < reps * 4:
+        v = rng.exponential(1.0, n) + 0.01
+        vhat = v.copy()
+        order = np.argsort(-vhat)
+        others = order[2:]
+        if len(others) and made % 2 == 0:
+            k = int(rng.integers(1, len(others) + 1))
+            sp = rng.choice(others, size=k, replace=False)
+            v[sp] = vhat[order[0]] * (1.0 + rng.exponential(1.0, k)) + 1e-6
+            for i in others:
+                if i not in sp and rng.random() < 0.5:
+                    v[i] = vhat[i] * rng.uniform(0.3, 1.0)
+            name = f"spikes(n={n},k={k})"
+        else:
+            mask = rng.random(n) < 0.5
+            f = np.exp(rng.uniform(np.log(0.2), np.log(5.0), n))
+            vhat = np.where(mask, v, v * f)
+            name = f"exact_pattern(n={n})"
+        try:
+            inst = Instance(v, vhat, name=name)
+        except ValueError:
+            continue
+        made += 1
+        yield inst
+
+
+def pbr(alg):
+    r = getattr(alg, "pbest_robustness", None)
+    if r is None:
+        return "SKIP", "no P(hire the best) robustness claimed"
+    worst, where, fails, count = math.inf, None, [], 0
+    for n in range(2, 8):
+        for inst in _pbr_instances(n, 31 * n):
+            pb = exact(alg, inst).p_best
+            count += 1
+            if pb < worst:
+                worst, where = pb, inst.name
+            if pb < r - 1e-12:
+                fails.append((inst.name, pb))
+    return (("FAIL" if fails else "PASS"),
+            f"{count} instances, n = 2..7, claim {r}: min exact P(best) {worst:.6f} ({where}); "
+            f"failures {fails[:3]}")
+
+
+def wcp(alg):
+    r = getattr(alg, "pbest_robustness", None)
+    if r is None:
+        return "SKIP", "no P(hire the best) robustness claimed"
+    from .adversary import search
+    res = []
+    for n in (3, 4):
+        s = search(alg, n, objective="pbest", snap=0.1, n_random=150, n_polish=4, maxiter=300,
+                   seed=n)
+        res.append((n, float(s.recheck["ratio"])))
+    bad = [x for x in res if x[1] < r - 1e-9]           # compare unrounded values
+    shown = [(n, round(p, 10)) for n, p in res]
+    return ("FAIL" if bad else "PASS"), f"claim {r}; (n, worst P(best) found): {shown}"
+
+
+GATES = [("G1", g1), ("G2", g2), ("G3", g3), ("G4", g4), ("WC", wc), ("ST", st), ("PB", pb),
+         ("PBR", pbr), ("WCP", wcp)]
 
 
 def run_all(alg, gates=None, verbose=True):

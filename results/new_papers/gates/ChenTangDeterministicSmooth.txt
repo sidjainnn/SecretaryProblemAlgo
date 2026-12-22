@@ -1,0 +1,11 @@
+plug-in: chen_tang_deterministic_smooth  params: {'h': 'floor(n/2)', 's': 'eq. (22)'}
+G1: SKIP  not a cutoff rule
+G2: PASS  max |MC - exact| / se = 0.99
+G3: PASS  min exact margin 0.0000; failures []
+G4: PASS  eps = 0 ratios != 1: []
+WC: PASS  (n, worst found, bound there): [(3, 0.3333, 0.25), (4, 0.25, 0.25), (5, 0.25, 0.25)]
+ST: SKIP  no E[ALG]/E[max] guarantee claimed
+PB: SKIP  no P(best) guarantee claimed
+PBR: SKIP  no P(hire the best) robustness claimed
+WCP: SKIP  no P(hire the best) robustness claimed
+exit 0

@@ -1,0 +1,11 @@
+plug-in: chen_tang_deterministic  params: {'h': 'floor(n/2)', 's': 'eq. (22)'}
+G1: SKIP  not a cutoff rule
+G2: PASS  max |MC - exact| / se = 1.93
+G3: PASS  min exact margin 0.1052; failures []
+G4: PASS  eps = 0 ratios != 1: []
+WC: PASS  (n, worst found, bound there): [(3, 0.3333, 0.25), (4, 0.3333, 0.25), (5, 0.3, 0.25)]
+ST: SKIP  no E[ALG]/E[max] guarantee claimed
+PB: SKIP  no P(best) guarantee claimed
+PBR: PASS  378 instances, n = 2..7, claim 0.25: min exact P(best) 0.250000 (spikes(n=4,k=1)); failures []
+WCP: PASS  claim 0.25; (n, worst P(best) found): [(3, 0.333333), (4, 0.25)]
+exit 0
