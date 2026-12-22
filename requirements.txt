@@ -7,3 +7,9 @@ lightgbm
 scikit-learn
 openpyxl
 pillow
+requests
+pyarrow
+openmeteo-requests
+requests-cache
+retry-requests
+gridstatus
