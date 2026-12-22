@@ -1,0 +1,3 @@
+predictor,kind,coverage,median_abs_rel_err,share_rows_err_gt_theta,share_batches_max_err_gt_theta,share_batches_top_pred_is_best,blind_trust_ratio_of_sums
+weak,rule,1.0,0.3514711456902164,0.2475925925925926,1.0,0.0,0.5290356796430327
+provided,external,1.0,0.3160811184404747,0.22203703703703703,1.0,0.0,0.7163096079834401

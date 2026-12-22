@@ -1,0 +1,87 @@
+{
+  "name": "llm",
+  "description": "Azure LLM conversation trace, one week; 500 sampled requests per hour (Meeting 4).",
+  "value_definition": "generated tokens of the request, plus 1e-6 jitter (ties at the 1,024-token cap remain near-ties)",
+  "order": "chronological",
+  "sources": [
+    {
+      "url": "https://github.com/Azure/AzurePublicDataset/releases/download/dataset-llm-2024/AzureLLMInferenceTrace_conv_1week.csv",
+      "downloaded": "2026-12-07",
+      "file": "data/azure_conv_1week.csv",
+      "sha256": "a0cc9b969a9bbf0fd811802cbf4323edd3a209ace791e3799ad4f9207f213941"
+    }
+  ],
+  "predictors": {
+    "weak": {
+      "description": "history median of generated tokens by hour of day",
+      "kind": "rule",
+      "trained_on": "history",
+      "train_end": "2024-05-14T00:00:00"
+    },
+    "lgbm": {
+      "description": "Meeting 4 LightGBM on log context tokens, hour of day, day of week",
+      "kind": "fitted",
+      "trained_on": "history",
+      "train_end": "2024-05-14T00:00:00"
+    },
+    "lgbm_lag": {
+      "description": "LightGBM plus lagged arrival-time features (>= 5 minutes old)",
+      "kind": "fitted",
+      "trained_on": "history",
+      "train_end": "2024-05-14T00:00:00"
+    }
+  },
+  "predictor_metrics": {
+    "weak": {
+      "test_mae_log": 1.1500439069023243,
+      "test_median_abs_rel_err": 0.8571428571428572,
+      "test_share_err_gt_0.63": 0.6498857758833826
+    },
+    "lgbm": {
+      "test_mae_log": 1.0338615977342804,
+      "test_median_abs_rel_err": 0.6837989271430345,
+      "test_share_err_gt_0.63": 0.5437760218360909
+    },
+    "lgbm_lag": {
+      "test_mae_log": 1.0366923405292734,
+      "test_median_abs_rel_err": 0.6819268091032368,
+      "test_share_err_gt_0.63": 0.5400526123203814
+    }
+  },
+  "seed": 0,
+  "validation": {
+    "name": "llm",
+    "rows": 84000,
+    "batches": 168,
+    "test_batches": 120,
+    "history_batches": 48,
+    "n_min_median_max": [
+      500,
+      500,
+      500
+    ],
+    "predictors": [
+      "weak",
+      "lgbm",
+      "lgbm_lag"
+    ],
+    "missing_pred_share": {
+      "weak": 0.0,
+      "lgbm": 0.0,
+      "lgbm_lag": 0.0
+    },
+    "batches_with_near_tied_max": 0.125,
+    "order": "chronological"
+  },
+  "config": {},
+  "runtime_s": 38.6,
+  "git_commit": "0c756f842c8d21ea497b973ad9a4250520a7a53d",
+  "shape_summary": {
+    "n": 500.0,
+    "second_over_best": 0.8999,
+    "n_within_90": 1.5,
+    "n_within_95": 1.0,
+    "mean_over_max": 0.1072,
+    "dynkin_exact_ratio": 0.5895
+  }
+}

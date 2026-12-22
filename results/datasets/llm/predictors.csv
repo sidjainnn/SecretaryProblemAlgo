@@ -1,0 +1,4 @@
+predictor,kind,coverage,median_abs_rel_err,share_rows_err_gt_theta,share_batches_max_err_gt_theta,share_batches_top_pred_is_best,blind_trust_ratio_of_sums
+weak,rule,1.0,0.8529411732698989,0.6489666666666667,1.0,0.008333333333333333,0.11315455362317905
+lgbm,fitted,1.0,0.6865680551115307,0.54635,1.0,0.0,0.1900064755032113
+lgbm_lag,fitted,1.0,0.6854189027741652,0.5437333333333333,1.0,0.0,0.20934769668508135

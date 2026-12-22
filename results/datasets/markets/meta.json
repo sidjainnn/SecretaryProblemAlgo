@@ -1,0 +1,61 @@
+{
+  "name": "markets",
+  "description": "Manifold markets, batches of 100 within a creation quarter (Meeting 4).",
+  "value_definition": "popularity score 0 to 100 (third-party percentile; capped at 100), plus 1e-6 jitter",
+  "order": "random",
+  "sources": [
+    {
+      "url": "https://codeload.github.com/cherry8177/manifold_prediction/zip/refs/heads/main",
+      "downloaded": "2026-12-07",
+      "file": "data/manifold.zip",
+      "sha256": "844a6302e060620e84c9828323560a46ff6c9b9fb31f499c868577f26e5f890a"
+    }
+  ],
+  "predictors": {
+    "weak": {
+      "description": "mean history popularity of the market's family",
+      "kind": "rule",
+      "trained_on": "history",
+      "train_end": "2025-07-01T00:00:00"
+    },
+    "provided": {
+      "description": "the repository's regression model (its out-of-time test predictions)",
+      "kind": "external"
+    }
+  },
+  "seed": 0,
+  "notes": "Arrival times are uniform random (not real time). Task 0 audit: results/notes/audit.md.",
+  "validation": {
+    "name": "markets",
+    "rows": 9800,
+    "batches": 98,
+    "test_batches": 54,
+    "history_batches": 44,
+    "n_min_median_max": [
+      100,
+      100,
+      100
+    ],
+    "predictors": [
+      "weak",
+      "provided"
+    ],
+    "missing_pred_share": {
+      "weak": 0.0,
+      "provided": 0.0
+    },
+    "batches_with_near_tied_max": 0.0,
+    "order": "random"
+  },
+  "config": {},
+  "runtime_s": 31.5,
+  "git_commit": "0c756f842c8d21ea497b973ad9a4250520a7a53d",
+  "shape_summary": {
+    "n": 100.0,
+    "second_over_best": 0.9873,
+    "n_within_90": 8.0,
+    "n_within_95": 5.0,
+    "mean_over_max": 0.5207,
+    "dynkin_exact_ratio": 0.6248
+  }
+}
