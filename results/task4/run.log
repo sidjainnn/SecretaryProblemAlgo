@@ -1,0 +1,163 @@
+pareto {'alpha': 1.1, 'limit_at_1e': 0.47651595844478245, 'best_tau': 0.2637222588530851, 'limit_at_best_tau': 0.4951409854751494, 'worst_case_at_best_tau': 0.3515045280428064, 'mc_n500': 0.4763922361250369, 'mc_n500_se': 0.002088297285785984, 'mc_n5000': 0.47825747201643587, 'mc_n5000_se': 0.002184637997810829}
+pareto {'alpha': 1.5, 'limit_at_1e': 0.49837096921095886, 'best_tau': 0.23668882641892308, 'limit_at_best_tau': 0.5288189504028907, 'worst_case_at_best_tau': 0.34107072178906545, 'mc_n500': 0.49689520024720024, 'mc_n500_se': 0.002071800041814793, 'mc_n5000': 0.49538395777342387, 'mc_n5000_se': 0.0021184389894254507}
+pareto {'alpha': 2.0, 'limit_at_1e': 0.5185590874724257, 'best_tau': 0.20966120835886393, 'limit_at_best_tau': 0.5640758398598941, 'worst_case_at_best_tau': 0.3275458109325836, 'mc_n500': 0.5173602124152696, 'mc_n500_se': 0.001934245616803984, 'mc_n5000': 0.5181247728638183, 'mc_n5000_se': 0.0019474814552065968}
+pareto {'alpha': 3.0, 'limit_at_1e': 0.5450857080932419, 'best_tau': 0.1707128851462119, 'limit_at_best_tau': 0.6185754970896027, 'worst_case_at_best_tau': 0.3017814870582516, 'mc_n500': 0.5429773305064142, 'mc_n500_se': 0.0016912197760737455, 'mc_n5000': 0.5481065930485046, 'mc_n5000_se': 0.0016376128429490963}
+pareto {'alpha': 5.0, 'limit_at_1e': 0.572930930643081, 'best_tau': 0.12477821021668296, 'limit_at_best_tau': 0.6904743383687071, 'worst_case_at_best_tau': 0.25969058672503836, 'mc_n500': 0.5730588344080862, 'mc_n500_se': 0.0012175613018767344, 'mc_n5000': 0.5723111620493097, 'mc_n5000_se': 0.001300236381495895}
+pareto {'alpha': 10.0, 'limit_at_1e': 0.5992907685927821, 'best_tau': 0.07513887780911177, 'limit_at_best_tau': 0.7822463004952545, 'worst_case_at_best_tau': 0.1944907617272616, 'mc_n500': 0.5987299664744793, 'mc_n500_se': 0.0008058757265808862, 'mc_n5000': 0.5991094106353755, 'mc_n5000_se': 0.0007411637551019241}
+pareto {'alpha': 20.0, 'limit_at_1e': 0.6147681728087582, 'best_tau': 0.0422038182123237, 'limit_at_best_tau': 0.8567256129042052, 'worst_case_at_best_tau': 0.13358540698134963, 'mc_n500': 0.614498956824694, 'mc_n500_se': 0.00042193817267647285, 'mc_n5000': 0.6147860751014026, 'mc_n5000_se': 0.00043326066330327785}
+frontier {'n': 100, 'k': 2, 'delta': 0.0, 'floor': 0.0, 'lp_class_guarantee': 0.5795609231149376, 'lp_worst_case': 0.3464471282241389, 'cutoff_tau': np.float64(0.302), 'cutoff_class_guarantee': np.float64(0.5123902700107894)}
+frontier {'n': 100, 'k': 2, 'delta': 0.0, 'floor': 0.2, 'lp_class_guarantee': 0.5795609231149376, 'lp_worst_case': 0.3464471282241389, 'cutoff_tau': np.float64(0.302), 'cutoff_class_guarantee': np.float64(0.5123902700107894)}
+frontier {'n': 100, 'k': 2, 'delta': 0.0, 'floor': 0.25, 'lp_class_guarantee': 0.5795609231149376, 'lp_worst_case': 0.3464471282241389, 'cutoff_tau': np.float64(0.302), 'cutoff_class_guarantee': np.float64(0.5123902700107894)}
+frontier {'n': 100, 'k': 2, 'delta': 0.0, 'floor': 0.3, 'lp_class_guarantee': 0.5795609231149376, 'lp_worst_case': 0.3464471282241389, 'cutoff_tau': np.float64(0.302), 'cutoff_class_guarantee': np.float64(0.5123902700107894)}
+frontier {'n': 100, 'k': 2, 'delta': 0.0, 'floor': 0.35, 'lp_class_guarantee': 0.5790000367065578, 'lp_worst_case': 0.3500000000000001, 'cutoff_tau': np.float64(0.302), 'cutoff_class_guarantee': np.float64(0.5123902700107894)}
+frontier {'n': 100, 'k': 2, 'delta': 0.05, 'floor': 0.0, 'lp_class_guarantee': 0.5679052333703977, 'lp_worst_case': 0.3464471282241389, 'cutoff_tau': np.float64(0.304), 'cutoff_class_guarantee': np.float64(0.5048585079870025)}
+frontier {'n': 100, 'k': 2, 'delta': 0.05, 'floor': 0.2, 'lp_class_guarantee': 0.5679052333703977, 'lp_worst_case': 0.3464471282241389, 'cutoff_tau': np.float64(0.304), 'cutoff_class_guarantee': np.float64(0.5048585079870025)}
+frontier {'n': 100, 'k': 2, 'delta': 0.05, 'floor': 0.25, 'lp_class_guarantee': 0.5679052333703977, 'lp_worst_case': 0.3464471282241389, 'cutoff_tau': np.float64(0.304), 'cutoff_class_guarantee': np.float64(0.5048585079870025)}
+frontier {'n': 100, 'k': 2, 'delta': 0.05, 'floor': 0.3, 'lp_class_guarantee': 0.5679052333703977, 'lp_worst_case': 0.3464471282241389, 'cutoff_tau': np.float64(0.304), 'cutoff_class_guarantee': np.float64(0.5048585079870025)}
+frontier {'n': 100, 'k': 2, 'delta': 0.05, 'floor': 0.35, 'lp_class_guarantee': 0.56755003487123, 'lp_worst_case': 0.3500000000000001, 'cutoff_tau': np.float64(0.304), 'cutoff_class_guarantee': np.float64(0.5048585079870025)}
+frontier {'n': 100, 'k': 2, 'delta': 0.1, 'floor': 0.0, 'lp_class_guarantee': 0.5562751730544722, 'lp_worst_case': 0.3480874116554673, 'cutoff_tau': np.float64(0.306), 'cutoff_class_guarantee': np.float64(0.49734894092510024)}
+frontier {'n': 100, 'k': 2, 'delta': 0.1, 'floor': 0.2, 'lp_class_guarantee': 0.5562751730544722, 'lp_worst_case': 0.3480874116554673, 'cutoff_tau': np.float64(0.306), 'cutoff_class_guarantee': np.float64(0.49734894092510024)}
+frontier {'n': 100, 'k': 2, 'delta': 0.1, 'floor': 0.25, 'lp_class_guarantee': 0.5562751730544722, 'lp_worst_case': 0.3480874116554673, 'cutoff_tau': np.float64(0.306), 'cutoff_class_guarantee': np.float64(0.49734894092510024)}
+frontier {'n': 100, 'k': 2, 'delta': 0.1, 'floor': 0.3, 'lp_class_guarantee': 0.5562751730544722, 'lp_worst_case': 0.3480874116554673, 'cutoff_tau': np.float64(0.306), 'cutoff_class_guarantee': np.float64(0.49734894092510024)}
+frontier {'n': 100, 'k': 2, 'delta': 0.1, 'floor': 0.35, 'lp_class_guarantee': 0.5561000330359018, 'lp_worst_case': 0.3500000000000001, 'cutoff_tau': np.float64(0.306), 'cutoff_class_guarantee': np.float64(0.49734894092510024)}
+frontier {'n': 100, 'k': 3, 'delta': 0.0, 'floor': 0.0, 'lp_class_guarantee': 0.7160288252004438, 'lp_worst_case': 0.3218168646359777, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.5947294454139554)}
+frontier {'n': 100, 'k': 3, 'delta': 0.0, 'floor': 0.2, 'lp_class_guarantee': 0.7160288252004438, 'lp_worst_case': 0.3218168646359777, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.5947294454139554)}
+frontier {'n': 100, 'k': 3, 'delta': 0.0, 'floor': 0.25, 'lp_class_guarantee': 0.7160288252004438, 'lp_worst_case': 0.3218168646359777, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.5947294454139554)}
+frontier {'n': 100, 'k': 3, 'delta': 0.0, 'floor': 0.3, 'lp_class_guarantee': 0.7160288252004438, 'lp_worst_case': 0.3218168646359777, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.5947294454139554)}
+frontier {'n': 100, 'k': 3, 'delta': 0.0, 'floor': 0.35, 'lp_class_guarantee': 0.6988200071042167, 'lp_worst_case': 0.3499999999999999, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.5947294454139554)}
+frontier {'n': 100, 'k': 3, 'delta': 0.05, 'floor': 0.0, 'lp_class_guarantee': 0.6964330230905889, 'lp_worst_case': 0.32470890076077247, 'cutoff_tau': np.float64(0.263), 'cutoff_class_guarantee': np.float64(0.5825287836126949)}
+frontier {'n': 100, 'k': 3, 'delta': 0.05, 'floor': 0.2, 'lp_class_guarantee': 0.6964330230905889, 'lp_worst_case': 0.32470890076077247, 'cutoff_tau': np.float64(0.263), 'cutoff_class_guarantee': np.float64(0.5825287836126949)}
+frontier {'n': 100, 'k': 3, 'delta': 0.05, 'floor': 0.25, 'lp_class_guarantee': 0.6964330230905889, 'lp_worst_case': 0.32470890076077247, 'cutoff_tau': np.float64(0.263), 'cutoff_class_guarantee': np.float64(0.5825287836126949)}
+frontier {'n': 100, 'k': 3, 'delta': 0.05, 'floor': 0.3, 'lp_class_guarantee': 0.6964330230905889, 'lp_worst_case': 0.32470890076077247, 'cutoff_tau': np.float64(0.263), 'cutoff_class_guarantee': np.float64(0.5825287836126949)}
+frontier {'n': 100, 'k': 3, 'delta': 0.05, 'floor': 0.35, 'lp_class_guarantee': 0.6813790067490059, 'lp_worst_case': 0.3499999999999999, 'cutoff_tau': np.float64(0.263), 'cutoff_class_guarantee': np.float64(0.5825287836126949)}
+frontier {'n': 100, 'k': 3, 'delta': 0.1, 'floor': 0.0, 'lp_class_guarantee': 0.6769105649296497, 'lp_worst_case': 0.32686674695009577, 'cutoff_tau': np.float64(0.266), 'cutoff_class_guarantee': np.float64(0.5703797878052863)}
+frontier {'n': 100, 'k': 3, 'delta': 0.1, 'floor': 0.2, 'lp_class_guarantee': 0.6769105649296497, 'lp_worst_case': 0.32686674695009577, 'cutoff_tau': np.float64(0.266), 'cutoff_class_guarantee': np.float64(0.5703797878052863)}
+frontier {'n': 100, 'k': 3, 'delta': 0.1, 'floor': 0.25, 'lp_class_guarantee': 0.6769105649296497, 'lp_worst_case': 0.32686674695009577, 'cutoff_tau': np.float64(0.266), 'cutoff_class_guarantee': np.float64(0.5703797878052863)}
+frontier {'n': 100, 'k': 3, 'delta': 0.1, 'floor': 0.3, 'lp_class_guarantee': 0.6769105649296497, 'lp_worst_case': 0.32686674695009577, 'cutoff_tau': np.float64(0.266), 'cutoff_class_guarantee': np.float64(0.5703797878052863)}
+frontier {'n': 100, 'k': 3, 'delta': 0.1, 'floor': 0.35, 'lp_class_guarantee': 0.6639380063937953, 'lp_worst_case': 0.3499999999999999, 'cutoff_tau': np.float64(0.266), 'cutoff_class_guarantee': np.float64(0.5703797878052863)}
+frontier {'n': 100, 'k': 5, 'delta': 0.0, 'floor': 0.0, 'lp_class_guarantee': 0.8691728456028535, 'lp_worst_case': 0.28871291283544137, 'cutoff_tau': np.float64(0.20800000000000002), 'cutoff_class_guarantee': np.float64(0.689026951179991)}
+frontier {'n': 100, 'k': 5, 'delta': 0.0, 'floor': 0.2, 'lp_class_guarantee': 0.8691728456028535, 'lp_worst_case': 0.28871291283544137, 'cutoff_tau': np.float64(0.20800000000000002), 'cutoff_class_guarantee': np.float64(0.689026951179991)}
+frontier {'n': 100, 'k': 5, 'delta': 0.0, 'floor': 0.25, 'lp_class_guarantee': 0.8691728456028535, 'lp_worst_case': 0.28871291283544137, 'cutoff_tau': np.float64(0.20800000000000002), 'cutoff_class_guarantee': np.float64(0.689026951179991)}
+frontier {'n': 100, 'k': 5, 'delta': 0.0, 'floor': 0.3, 'lp_class_guarantee': 0.8675990679028265, 'lp_worst_case': 0.3000000000000001, 'cutoff_tau': np.float64(0.20800000000000002), 'cutoff_class_guarantee': np.float64(0.689026951179991)}
+frontier {'n': 100, 'k': 5, 'delta': 0.0, 'floor': 0.35, 'lp_class_guarantee': 0.8102557331622513, 'lp_worst_case': 0.35000000000000003, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.6783016412899256)}
+frontier {'n': 100, 'k': 5, 'delta': 0.05, 'floor': 0.0, 'lp_class_guarantee': 0.8401704363454031, 'lp_worst_case': 0.29134113598155714, 'cutoff_tau': np.float64(0.21100000000000002), 'cutoff_class_guarantee': np.float64(0.6709591502063956)}
+frontier {'n': 100, 'k': 5, 'delta': 0.05, 'floor': 0.2, 'lp_class_guarantee': 0.8401704363454031, 'lp_worst_case': 0.29134113598155714, 'cutoff_tau': np.float64(0.21100000000000002), 'cutoff_class_guarantee': np.float64(0.6709591502063956)}
+frontier {'n': 100, 'k': 5, 'delta': 0.05, 'floor': 0.25, 'lp_class_guarantee': 0.8401704363454031, 'lp_worst_case': 0.29134113598155714, 'cutoff_tau': np.float64(0.21100000000000002), 'cutoff_class_guarantee': np.float64(0.6709591502063956)}
+frontier {'n': 100, 'k': 5, 'delta': 0.05, 'floor': 0.3, 'lp_class_guarantee': 0.839219114507686, 'lp_worst_case': 0.3000000000000001, 'cutoff_tau': np.float64(0.21100000000000002), 'cutoff_class_guarantee': np.float64(0.6709591502063956)}
+frontier {'n': 100, 'k': 5, 'delta': 0.05, 'floor': 0.35, 'lp_class_guarantee': 0.7872429465041388, 'lp_worst_case': 0.35000000000000003, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.6618985166489952)}
+frontier {'n': 100, 'k': 5, 'delta': 0.1, 'floor': 0.0, 'lp_class_guarantee': 0.8112846836946733, 'lp_worst_case': 0.29134113598155714, 'cutoff_tau': np.float64(0.215), 'cutoff_class_guarantee': np.float64(0.6529880342211385)}
+frontier {'n': 100, 'k': 5, 'delta': 0.1, 'floor': 0.2, 'lp_class_guarantee': 0.8112846836946733, 'lp_worst_case': 0.29134113598155714, 'cutoff_tau': np.float64(0.215), 'cutoff_class_guarantee': np.float64(0.6529880342211385)}
+frontier {'n': 100, 'k': 5, 'delta': 0.1, 'floor': 0.25, 'lp_class_guarantee': 0.8112846836946733, 'lp_worst_case': 0.29134113598155714, 'cutoff_tau': np.float64(0.215), 'cutoff_class_guarantee': np.float64(0.6529880342211385)}
+frontier {'n': 100, 'k': 5, 'delta': 0.1, 'floor': 0.3, 'lp_class_guarantee': 0.8108391611125436, 'lp_worst_case': 0.3000000000000001, 'cutoff_tau': np.float64(0.215), 'cutoff_class_guarantee': np.float64(0.6529880342211385)}
+frontier {'n': 100, 'k': 5, 'delta': 0.1, 'floor': 0.35, 'lp_class_guarantee': 0.7642301598460269, 'lp_worst_case': 0.35000000000000003, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.6454953920080649)}
+frontier {'n': 100, 'k': 9, 'delta': 0.0, 'floor': 0.0, 'lp_class_guarantee': 0.9724069910535325, 'lp_worst_case': 0.24126854934945066, 'cutoff_tau': np.float64(0.155), 'cutoff_class_guarantee': np.float64(0.779471851276876)}
+frontier {'n': 100, 'k': 9, 'delta': 0.0, 'floor': 0.2, 'lp_class_guarantee': 0.9724069910535325, 'lp_worst_case': 0.24126854934945066, 'cutoff_tau': np.float64(0.155), 'cutoff_class_guarantee': np.float64(0.779471851276876)}
+frontier {'n': 100, 'k': 9, 'delta': 0.0, 'floor': 0.25, 'lp_class_guarantee': 0.9721764879787936, 'lp_worst_case': 0.25, 'cutoff_tau': np.float64(0.155), 'cutoff_class_guarantee': np.float64(0.779471851276876)}
+frontier {'n': 100, 'k': 9, 'delta': 0.0, 'floor': 0.3, 'lp_class_guarantee': 0.9601469513680075, 'lp_worst_case': 0.3000000000000001, 'cutoff_tau': np.float64(0.169), 'cutoff_class_guarantee': np.float64(0.7780159145239194)}
+frontier {'n': 100, 'k': 9, 'delta': 0.0, 'floor': 0.35, 'lp_class_guarantee': 0.8906077437712897, 'lp_worst_case': 0.35000000000000003, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.7270122544884488)}
+frontier {'n': 100, 'k': 9, 'delta': 0.05, 'floor': 0.0, 'lp_class_guarantee': 0.9360801162863789, 'lp_worst_case': 0.25111405860841346, 'cutoff_tau': np.float64(0.158), 'cutoff_class_guarantee': np.float64(0.7549951769308969)}
+frontier {'n': 100, 'k': 9, 'delta': 0.05, 'floor': 0.2, 'lp_class_guarantee': 0.9360801162863789, 'lp_worst_case': 0.25111405860841346, 'cutoff_tau': np.float64(0.158), 'cutoff_class_guarantee': np.float64(0.7549951769308969)}
+frontier {'n': 100, 'k': 9, 'delta': 0.05, 'floor': 0.25, 'lp_class_guarantee': 0.9360801162863789, 'lp_worst_case': 0.25111405860841346, 'cutoff_tau': np.float64(0.158), 'cutoff_class_guarantee': np.float64(0.7549951769308969)}
+frontier {'n': 100, 'k': 9, 'delta': 0.05, 'floor': 0.3, 'lp_class_guarantee': 0.9271396037996071, 'lp_worst_case': 0.3000000000000001, 'cutoff_tau': np.float64(0.169), 'cutoff_class_guarantee': np.float64(0.7541380067642257)}
+frontier {'n': 100, 'k': 9, 'delta': 0.05, 'floor': 0.35, 'lp_class_guarantee': 0.8635773565827249, 'lp_worst_case': 0.35000000000000003, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.7081735991875922)}
+frontier {'n': 100, 'k': 9, 'delta': 0.1, 'floor': 0.0, 'lp_class_guarantee': 0.9002382625952089, 'lp_worst_case': 0.2578644081699649, 'cutoff_tau': np.float64(0.161), 'cutoff_class_guarantee': np.float64(0.7306610362955835)}
+frontier {'n': 100, 'k': 9, 'delta': 0.1, 'floor': 0.2, 'lp_class_guarantee': 0.9002382625952089, 'lp_worst_case': 0.2578644081699649, 'cutoff_tau': np.float64(0.161), 'cutoff_class_guarantee': np.float64(0.7306610362955835)}
+frontier {'n': 100, 'k': 9, 'delta': 0.1, 'floor': 0.25, 'lp_class_guarantee': 0.9002382625952089, 'lp_worst_case': 0.2578644081699649, 'cutoff_tau': np.float64(0.161), 'cutoff_class_guarantee': np.float64(0.7306610362955835)}
+frontier {'n': 100, 'k': 9, 'delta': 0.1, 'floor': 0.3, 'lp_class_guarantee': 0.8941322562312068, 'lp_worst_case': 0.3000000000000001, 'cutoff_tau': np.float64(0.169), 'cutoff_class_guarantee': np.float64(0.730260099004532)}
+frontier {'n': 100, 'k': 9, 'delta': 0.1, 'floor': 0.35, 'lp_class_guarantee': 0.8365469693941595, 'lp_worst_case': 0.35000000000000003, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.6893349438867358)}
+frontier {'n': 500, 'k': 2, 'delta': 0.0, 'floor': 0.0, 'lp_class_guarantee': 0.5747684859689243, 'lp_worst_case': 0.3428551848682502, 'cutoff_tau': np.float64(0.302), 'cutoff_class_guarantee': np.float64(0.5123902700107894)}
+frontier {'n': 500, 'k': 2, 'delta': 0.0, 'floor': 0.2, 'lp_class_guarantee': 0.5747684859689243, 'lp_worst_case': 0.3428551848682502, 'cutoff_tau': np.float64(0.302), 'cutoff_class_guarantee': np.float64(0.5123902700107894)}
+frontier {'n': 500, 'k': 2, 'delta': 0.0, 'floor': 0.25, 'lp_class_guarantee': 0.5747684859689243, 'lp_worst_case': 0.3428551848682502, 'cutoff_tau': np.float64(0.302), 'cutoff_class_guarantee': np.float64(0.5123902700107894)}
+frontier {'n': 500, 'k': 2, 'delta': 0.0, 'floor': 0.3, 'lp_class_guarantee': 0.5747684859689243, 'lp_worst_case': 0.3428551848682502, 'cutoff_tau': np.float64(0.302), 'cutoff_class_guarantee': np.float64(0.5123902700107894)}
+frontier {'n': 500, 'k': 2, 'delta': 0.0, 'floor': 0.35, 'lp_class_guarantee': 0.5732325411002817, 'lp_worst_case': 0.34999999999999964, 'cutoff_tau': np.float64(0.302), 'cutoff_class_guarantee': np.float64(0.5123902700107894)}
+frontier {'n': 500, 'k': 2, 'delta': 0.05, 'floor': 0.0, 'lp_class_guarantee': 0.5632005718411425, 'lp_worst_case': 0.3438828275512555, 'cutoff_tau': np.float64(0.304), 'cutoff_class_guarantee': np.float64(0.5048585079870025)}
+frontier {'n': 500, 'k': 2, 'delta': 0.05, 'floor': 0.2, 'lp_class_guarantee': 0.5632005718411425, 'lp_worst_case': 0.3438828275512555, 'cutoff_tau': np.float64(0.304), 'cutoff_class_guarantee': np.float64(0.5048585079870025)}
+frontier {'n': 500, 'k': 2, 'delta': 0.05, 'floor': 0.25, 'lp_class_guarantee': 0.5632005718411425, 'lp_worst_case': 0.3438828275512555, 'cutoff_tau': np.float64(0.304), 'cutoff_class_guarantee': np.float64(0.5048585079870025)}
+frontier {'n': 500, 'k': 2, 'delta': 0.05, 'floor': 0.3, 'lp_class_guarantee': 0.5632005718411425, 'lp_worst_case': 0.3438828275512555, 'cutoff_tau': np.float64(0.304), 'cutoff_class_guarantee': np.float64(0.5048585079870025)}
+frontier {'n': 500, 'k': 2, 'delta': 0.05, 'floor': 0.35, 'lp_class_guarantee': 0.562070914045267, 'lp_worst_case': 0.34999999999999964, 'cutoff_tau': np.float64(0.304), 'cutoff_class_guarantee': np.float64(0.5048585079870025)}
+frontier {'n': 500, 'k': 2, 'delta': 0.1, 'floor': 0.0, 'lp_class_guarantee': 0.5516853436432071, 'lp_worst_case': 0.344882804005884, 'cutoff_tau': np.float64(0.306), 'cutoff_class_guarantee': np.float64(0.49734894092510024)}
+frontier {'n': 500, 'k': 2, 'delta': 0.1, 'floor': 0.2, 'lp_class_guarantee': 0.5516853436432071, 'lp_worst_case': 0.344882804005884, 'cutoff_tau': np.float64(0.306), 'cutoff_class_guarantee': np.float64(0.49734894092510024)}
+frontier {'n': 500, 'k': 2, 'delta': 0.1, 'floor': 0.25, 'lp_class_guarantee': 0.5516853436432071, 'lp_worst_case': 0.344882804005884, 'cutoff_tau': np.float64(0.306), 'cutoff_class_guarantee': np.float64(0.49734894092510024)}
+frontier {'n': 500, 'k': 2, 'delta': 0.1, 'floor': 0.3, 'lp_class_guarantee': 0.5516853436432071, 'lp_worst_case': 0.344882804005884, 'cutoff_tau': np.float64(0.306), 'cutoff_class_guarantee': np.float64(0.49734894092510024)}
+frontier {'n': 500, 'k': 2, 'delta': 0.1, 'floor': 0.35, 'lp_class_guarantee': 0.5509092869902537, 'lp_worst_case': 0.34999999999999964, 'cutoff_tau': np.float64(0.306), 'cutoff_class_guarantee': np.float64(0.49734894092510024)}
+frontier {'n': 500, 'k': 3, 'delta': 0.0, 'floor': 0.0, 'lp_class_guarantee': 0.7097573994239594, 'lp_worst_case': 0.32022366187752593, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.5947294454139553)}
+frontier {'n': 500, 'k': 3, 'delta': 0.0, 'floor': 0.2, 'lp_class_guarantee': 0.7097573994239594, 'lp_worst_case': 0.32022366187752593, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.5947294454139553)}
+frontier {'n': 500, 'k': 3, 'delta': 0.0, 'floor': 0.25, 'lp_class_guarantee': 0.7097573994239594, 'lp_worst_case': 0.32022366187752593, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.5947294454139553)}
+frontier {'n': 500, 'k': 3, 'delta': 0.0, 'floor': 0.3, 'lp_class_guarantee': 0.7097573994239594, 'lp_worst_case': 0.32022366187752593, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.5947294454139553)}
+frontier {'n': 500, 'k': 3, 'delta': 0.0, 'floor': 0.35, 'lp_class_guarantee': 0.6881446936916088, 'lp_worst_case': 0.35000000000000003, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.5947294454139553)}
+frontier {'n': 500, 'k': 3, 'delta': 0.05, 'floor': 0.0, 'lp_class_guarantee': 0.6903240311689853, 'lp_worst_case': 0.32169805334747636, 'cutoff_tau': np.float64(0.263), 'cutoff_class_guarantee': np.float64(0.5825287836126949)}
+frontier {'n': 500, 'k': 3, 'delta': 0.05, 'floor': 0.2, 'lp_class_guarantee': 0.6903240311689853, 'lp_worst_case': 0.32169805334747636, 'cutoff_tau': np.float64(0.263), 'cutoff_class_guarantee': np.float64(0.5825287836126949)}
+frontier {'n': 500, 'k': 3, 'delta': 0.05, 'floor': 0.25, 'lp_class_guarantee': 0.6903240311689853, 'lp_worst_case': 0.32169805334747636, 'cutoff_tau': np.float64(0.263), 'cutoff_class_guarantee': np.float64(0.5825287836126949)}
+frontier {'n': 500, 'k': 3, 'delta': 0.05, 'floor': 0.3, 'lp_class_guarantee': 0.6903240311689853, 'lp_worst_case': 0.32169805334747636, 'cutoff_tau': np.float64(0.263), 'cutoff_class_guarantee': np.float64(0.5825287836126949)}
+frontier {'n': 500, 'k': 3, 'delta': 0.05, 'floor': 0.35, 'lp_class_guarantee': 0.671237459007029, 'lp_worst_case': 0.35000000000000003, 'cutoff_tau': np.float64(0.263), 'cutoff_class_guarantee': np.float64(0.5825287836126949)}
+frontier {'n': 500, 'k': 3, 'delta': 0.1, 'floor': 0.0, 'lp_class_guarantee': 0.6709750940085664, 'lp_worst_case': 0.32369857329594537, 'cutoff_tau': np.float64(0.266), 'cutoff_class_guarantee': np.float64(0.5703797878052863)}
+frontier {'n': 500, 'k': 3, 'delta': 0.1, 'floor': 0.2, 'lp_class_guarantee': 0.6709750940085664, 'lp_worst_case': 0.32369857329594537, 'cutoff_tau': np.float64(0.266), 'cutoff_class_guarantee': np.float64(0.5703797878052863)}
+frontier {'n': 500, 'k': 3, 'delta': 0.1, 'floor': 0.25, 'lp_class_guarantee': 0.6709750940085664, 'lp_worst_case': 0.32369857329594537, 'cutoff_tau': np.float64(0.266), 'cutoff_class_guarantee': np.float64(0.5703797878052863)}
+frontier {'n': 500, 'k': 3, 'delta': 0.1, 'floor': 0.3, 'lp_class_guarantee': 0.6709750940085664, 'lp_worst_case': 0.32369857329594537, 'cutoff_tau': np.float64(0.266), 'cutoff_class_guarantee': np.float64(0.5703797878052863)}
+frontier {'n': 500, 'k': 3, 'delta': 0.1, 'floor': 0.35, 'lp_class_guarantee': 0.6543302243224496, 'lp_worst_case': 0.35000000000000003, 'cutoff_tau': np.float64(0.266), 'cutoff_class_guarantee': np.float64(0.5703797878052863)}
+frontier {'n': 500, 'k': 5, 'delta': 0.0, 'floor': 0.0, 'lp_class_guarantee': 0.8621074077726094, 'lp_worst_case': 0.2852108725845945, 'cutoff_tau': np.float64(0.20800000000000002), 'cutoff_class_guarantee': np.float64(0.6890269511798599)}
+frontier {'n': 500, 'k': 5, 'delta': 0.0, 'floor': 0.2, 'lp_class_guarantee': 0.8621074077726094, 'lp_worst_case': 0.2852108725845945, 'cutoff_tau': np.float64(0.20800000000000002), 'cutoff_class_guarantee': np.float64(0.6890269511798599)}
+frontier {'n': 500, 'k': 5, 'delta': 0.0, 'floor': 0.25, 'lp_class_guarantee': 0.8621074077726094, 'lp_worst_case': 0.2852108725845945, 'cutoff_tau': np.float64(0.20800000000000002), 'cutoff_class_guarantee': np.float64(0.6890269511798599)}
+frontier {'n': 500, 'k': 5, 'delta': 0.0, 'floor': 0.3, 'lp_class_guarantee': 0.8599386882475469, 'lp_worst_case': 0.30000000000000027, 'cutoff_tau': np.float64(0.20800000000000002), 'cutoff_class_guarantee': np.float64(0.6890269511798599)}
+frontier {'n': 500, 'k': 5, 'delta': 0.0, 'floor': 0.35, 'lp_class_guarantee': 0.7952152389675067, 'lp_worst_case': 0.35, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.6783016412899254)}
+frontier {'n': 500, 'k': 5, 'delta': 0.05, 'floor': 0.0, 'lp_class_guarantee': 0.8333367015829632, 'lp_worst_case': 0.28807117444248903, 'cutoff_tau': np.float64(0.21100000000000002), 'cutoff_class_guarantee': np.float64(0.670959150206311)}
+frontier {'n': 500, 'k': 5, 'delta': 0.05, 'floor': 0.2, 'lp_class_guarantee': 0.8333367015829632, 'lp_worst_case': 0.28807117444248903, 'cutoff_tau': np.float64(0.21100000000000002), 'cutoff_class_guarantee': np.float64(0.670959150206311)}
+frontier {'n': 500, 'k': 5, 'delta': 0.05, 'floor': 0.25, 'lp_class_guarantee': 0.8333367015829632, 'lp_worst_case': 0.28807117444248903, 'cutoff_tau': np.float64(0.21100000000000002), 'cutoff_class_guarantee': np.float64(0.670959150206311)}
+frontier {'n': 500, 'k': 5, 'delta': 0.05, 'floor': 0.3, 'lp_class_guarantee': 0.8319417538351698, 'lp_worst_case': 0.30000000000000027, 'cutoff_tau': np.float64(0.21100000000000002), 'cutoff_class_guarantee': np.float64(0.670959150206311)}
+frontier {'n': 500, 'k': 5, 'delta': 0.05, 'floor': 0.35, 'lp_class_guarantee': 0.7729544770191317, 'lp_worst_case': 0.35, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.661898516648995)}
+frontier {'n': 500, 'k': 5, 'delta': 0.1, 'floor': 0.0, 'lp_class_guarantee': 0.8047178203472118, 'lp_worst_case': 0.29115419619433197, 'cutoff_tau': np.float64(0.215), 'cutoff_class_guarantee': np.float64(0.6529880342210906)}
+frontier {'n': 500, 'k': 5, 'delta': 0.1, 'floor': 0.2, 'lp_class_guarantee': 0.8047178203472118, 'lp_worst_case': 0.29115419619433197, 'cutoff_tau': np.float64(0.215), 'cutoff_class_guarantee': np.float64(0.6529880342210906)}
+frontier {'n': 500, 'k': 5, 'delta': 0.1, 'floor': 0.25, 'lp_class_guarantee': 0.8047178203472118, 'lp_worst_case': 0.29115419619433197, 'cutoff_tau': np.float64(0.215), 'cutoff_class_guarantee': np.float64(0.6529880342210906)}
+frontier {'n': 500, 'k': 5, 'delta': 0.1, 'floor': 0.3, 'lp_class_guarantee': 0.8039448194227931, 'lp_worst_case': 0.30000000000000027, 'cutoff_tau': np.float64(0.215), 'cutoff_class_guarantee': np.float64(0.6529880342210906)}
+frontier {'n': 500, 'k': 5, 'delta': 0.1, 'floor': 0.35, 'lp_class_guarantee': 0.7506937150707559, 'lp_worst_case': 0.35, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.6454953920080647)}
+frontier {'n': 500, 'k': 9, 'delta': 0.0, 'floor': 0.0, 'lp_class_guarantee': 0.9677931043271695, 'lp_worst_case': 0.2406166334234089, 'cutoff_tau': np.float64(0.155), 'cutoff_class_guarantee': np.float64(0.7794718510631609)}
+frontier {'n': 500, 'k': 9, 'delta': 0.0, 'floor': 0.2, 'lp_class_guarantee': 0.9677931043271695, 'lp_worst_case': 0.2406166334234089, 'cutoff_tau': np.float64(0.155), 'cutoff_class_guarantee': np.float64(0.7794718510631609)}
+frontier {'n': 500, 'k': 9, 'delta': 0.0, 'floor': 0.25, 'lp_class_guarantee': 0.9675070204979832, 'lp_worst_case': 0.24999999999999992, 'cutoff_tau': np.float64(0.155), 'cutoff_class_guarantee': np.float64(0.7794718510631609)}
+frontier {'n': 500, 'k': 9, 'delta': 0.0, 'floor': 0.3, 'lp_class_guarantee': 0.9536499242549951, 'lp_worst_case': 0.30000000000000004, 'cutoff_tau': np.float64(0.169), 'cutoff_class_guarantee': np.float64(0.778015914487336)}
+frontier {'n': 500, 'k': 9, 'delta': 0.0, 'floor': 0.35, 'lp_class_guarantee': 0.8730283213885808, 'lp_worst_case': 0.35000000000000014, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.7270122544884485)}
+frontier {'n': 500, 'k': 9, 'delta': 0.05, 'floor': 0.0, 'lp_class_guarantee': 0.9316367839490803, 'lp_worst_case': 0.24869346618339205, 'cutoff_tau': np.float64(0.158), 'cutoff_class_guarantee': np.float64(0.7549951767907345)}
+frontier {'n': 500, 'k': 9, 'delta': 0.05, 'floor': 0.2, 'lp_class_guarantee': 0.9316367839490803, 'lp_worst_case': 0.24869346618339205, 'cutoff_tau': np.float64(0.158), 'cutoff_class_guarantee': np.float64(0.7549951767907345)}
+frontier {'n': 500, 'k': 9, 'delta': 0.05, 'floor': 0.25, 'lp_class_guarantee': 0.9316316694730861, 'lp_worst_case': 0.24999999999999992, 'cutoff_tau': np.float64(0.158), 'cutoff_class_guarantee': np.float64(0.7549951767907345)}
+frontier {'n': 500, 'k': 9, 'delta': 0.05, 'floor': 0.3, 'lp_class_guarantee': 0.920967428042241, 'lp_worst_case': 0.30000000000000004, 'cutoff_tau': np.float64(0.169), 'cutoff_class_guarantee': np.float64(0.7541380067292682)}
+frontier {'n': 500, 'k': 9, 'delta': 0.05, 'floor': 0.35, 'lp_class_guarantee': 0.8468769053191489, 'lp_worst_case': 0.35000000000000014, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.7081735991875919)}
+frontier {'n': 500, 'k': 9, 'delta': 0.1, 'floor': 0.0, 'lp_class_guarantee': 0.8959165244330132, 'lp_worst_case': 0.2567515073423722, 'cutoff_tau': np.float64(0.161), 'cutoff_class_guarantee': np.float64(0.7306610362039494)}
+frontier {'n': 500, 'k': 9, 'delta': 0.1, 'floor': 0.2, 'lp_class_guarantee': 0.8959165244330132, 'lp_worst_case': 0.2567515073423722, 'cutoff_tau': np.float64(0.161), 'cutoff_class_guarantee': np.float64(0.7306610362039494)}
+frontier {'n': 500, 'k': 9, 'delta': 0.1, 'floor': 0.25, 'lp_class_guarantee': 0.8959165244330132, 'lp_worst_case': 0.2567515073423722, 'cutoff_tau': np.float64(0.161), 'cutoff_class_guarantee': np.float64(0.7306610362039494)}
+frontier {'n': 500, 'k': 9, 'delta': 0.1, 'floor': 0.3, 'lp_class_guarantee': 0.8882849318294931, 'lp_worst_case': 0.30000000000000004, 'cutoff_tau': np.float64(0.169), 'cutoff_class_guarantee': np.float64(0.7302600989712005)}
+frontier {'n': 500, 'k': 9, 'delta': 0.1, 'floor': 0.35, 'lp_class_guarantee': 0.820725489249721, 'lp_worst_case': 0.35000000000000014, 'cutoff_tau': np.float64(0.26), 'cutoff_class_guarantee': np.float64(0.6893349438867356)}
+          exact  profile_bound  bound_delta10  profile_k     k90
+dataset                                                         
+llm      0.5869         0.5495         0.4482     5.3717  1.9125
+markets  0.6244         0.6063         0.5991     7.4074  8.4574
+ordinal {'dataset': 'markets', 'floor': 0.0, 'k': 15, 'delta': 0.05, 'history_ratio': 0.9561621593230404, 'worst_case': 0.25650993091209345, 'class_guarantee': 0.9592888447911896}
+ordinal {'dataset': 'markets', 'floor': 0.2, 'k': 15, 'delta': 0.05, 'history_ratio': 0.9561621593230404, 'worst_case': 0.25650993091209345, 'class_guarantee': 0.9592888447911896}
+ordinal {'dataset': 'markets', 'floor': 0.25, 'k': 15, 'delta': 0.0, 'history_ratio': 0.9562098209430209, 'worst_case': 0.25, 'class_guarantee': 0.9965942200804092}
+ordinal {'dataset': 'markets', 'floor': 0.3, 'k': 15, 'delta': 0.0, 'history_ratio': 0.951243046620392, 'worst_case': 0.29999999999999977, 'class_guarantee': 0.9905435475663608}
+ordinal {'dataset': 'markets', 'floor': 0.35, 'k': 25, 'delta': 0.0, 'history_ratio': 0.9160459403989447, 'worst_case': 0.3499999999999998, 'class_guarantee': 0.973367976628483}
+ordinal {'dataset': 'llm', 'floor': 0.0, 'k': 9, 'delta': 0.2, 'history_ratio': 0.845404624987143, 'worst_case': 0.2742088687119029, 'class_guarantee': 0.8259163005027976}
+ordinal {'dataset': 'llm', 'floor': 0.2, 'k': 9, 'delta': 0.2, 'history_ratio': 0.845404624987143, 'worst_case': 0.2742088687119029, 'class_guarantee': 0.8259163005027976}
+ordinal {'dataset': 'llm', 'floor': 0.25, 'k': 9, 'delta': 0.2, 'history_ratio': 0.845404624987143, 'worst_case': 0.2742088687119029, 'class_guarantee': 0.8259163005027976}
+ordinal {'dataset': 'llm', 'floor': 0.3, 'k': 9, 'delta': 0.0, 'history_ratio': 0.8411921083981664, 'worst_case': 0.30000000000000004, 'class_guarantee': 0.9536499242549951}
+ordinal {'dataset': 'llm', 'floor': 0.35, 'k': 25, 'delta': 0.0, 'history_ratio': 0.7990310129026753, 'worst_case': 0.35, 'class_guarantee': 0.9566278370870887}
+dataset  rule     floor
+llm      cutoff   0.00     0.7118
+                  0.20     0.7118
+                  0.25     0.7118
+                  0.30     0.7043
+                  0.35     0.6610
+         ordinal  0.00     0.8202
+                  0.20     0.8202
+                  0.25     0.8202
+                  0.30     0.8173
+                  0.35     0.7774
+markets  cutoff   0.00     0.8536
+                  0.20     0.8534
+                  0.25     0.8376
+                  0.30     0.8025
+                  0.35     0.7253
+         ordinal  0.00     0.9587
+                  0.20     0.9587
+                  0.25     0.9588
+                  0.30     0.9536
+                  0.35     0.9178
+dtype: float64

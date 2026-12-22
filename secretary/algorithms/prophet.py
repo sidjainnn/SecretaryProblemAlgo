@@ -19,6 +19,8 @@ def median_of_max(dists) -> float:
 
 class Prophet(Algorithm):
     name = "prophet_median_max"
+    stochastic_guarantee = 0.5
+    any_order = True               # guarantee holds for any arrival order
 
     def reset(self, vhat, dists=None):
         if dists is None:

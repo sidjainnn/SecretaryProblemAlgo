@@ -1,0 +1,101 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "orders": 200,
+  "order_seed": 4242,
+  "dist_kind": "residual_binned",
+  "cap_mode": "condition",
+  "sources": {
+    "markets/seed0": {
+      "per_candidate": "markets, data seed 0: value = pred_provided x residual ratio from 4400 training rows (residual_binned, 10 prediction deciles); cap 100 (known score cap); distribution conditioned on value <= 100",
+      "predicted_prior": "markets, data seed 0: empirical distribution of all 4400 history values (one prior for every candidate)"
+    },
+    "llm/seed0": {
+      "per_candidate": "llm, data seed 0: value = pred_lgbm x residual ratio from 24000 training rows (residual_binned, 10 prediction deciles); cap 1200 (largest history value); distribution conditioned on value <= 1200",
+      "predicted_prior": "llm, data seed 0: empirical distribution of all 24000 history values (one prior for every candidate)"
+    },
+    "markets/seed1": {
+      "per_candidate": "markets, data seed 1: value = pred_provided x residual ratio from 4400 training rows (residual_binned, 10 prediction deciles); cap 100 (known score cap); distribution conditioned on value <= 100",
+      "predicted_prior": "markets, data seed 1: empirical distribution of all 4400 history values (one prior for every candidate)"
+    },
+    "llm/seed1": {
+      "per_candidate": "llm, data seed 1: value = pred_lgbm x residual ratio from 24000 training rows (residual_binned, 10 prediction deciles); cap 1200 (largest history value); distribution conditioned on value <= 1200",
+      "predicted_prior": "llm, data seed 1: empirical distribution of all 24000 history values (one prior for every candidate)"
+    },
+    "markets/seed2": {
+      "per_candidate": "markets, data seed 2: value = pred_provided x residual ratio from 4400 training rows (residual_binned, 10 prediction deciles); cap 100 (known score cap); distribution conditioned on value <= 100",
+      "predicted_prior": "markets, data seed 2: empirical distribution of all 4400 history values (one prior for every candidate)"
+    },
+    "llm/seed2": {
+      "per_candidate": "llm, data seed 2: value = pred_lgbm x residual ratio from 24000 training rows (residual_binned, 10 prediction deciles); cap 1200 (largest history value); distribution conditioned on value <= 1200",
+      "predicted_prior": "llm, data seed 2: empirical distribution of all 24000 history values (one prior for every candidate)"
+    },
+    "markets/seed3": {
+      "per_candidate": "markets, data seed 3: value = pred_provided x residual ratio from 4400 training rows (residual_binned, 10 prediction deciles); cap 100 (known score cap); distribution conditioned on value <= 100",
+      "predicted_prior": "markets, data seed 3: empirical distribution of all 4400 history values (one prior for every candidate)"
+    },
+    "llm/seed3": {
+      "per_candidate": "llm, data seed 3: value = pred_lgbm x residual ratio from 24000 training rows (residual_binned, 10 prediction deciles); cap 1200 (largest history value); distribution conditioned on value <= 1200",
+      "predicted_prior": "llm, data seed 3: empirical distribution of all 24000 history values (one prior for every candidate)"
+    },
+    "markets/seed4": {
+      "per_candidate": "markets, data seed 4: value = pred_provided x residual ratio from 4400 training rows (residual_binned, 10 prediction deciles); cap 100 (known score cap); distribution conditioned on value <= 100",
+      "predicted_prior": "markets, data seed 4: empirical distribution of all 4400 history values (one prior for every candidate)"
+    },
+    "llm/seed4": {
+      "per_candidate": "llm, data seed 4: value = pred_lgbm x residual ratio from 24000 training rows (residual_binned, 10 prediction deciles); cap 1200 (largest history value); distribution conditioned on value <= 1200",
+      "predicted_prior": "llm, data seed 4: empirical distribution of all 24000 history values (one prior for every candidate)"
+    },
+    "markets/seed5": {
+      "per_candidate": "markets, data seed 5: value = pred_provided x residual ratio from 4400 training rows (residual_binned, 10 prediction deciles); cap 100 (known score cap); distribution conditioned on value <= 100",
+      "predicted_prior": "markets, data seed 5: empirical distribution of all 4400 history values (one prior for every candidate)"
+    },
+    "llm/seed5": {
+      "per_candidate": "llm, data seed 5: value = pred_lgbm x residual ratio from 24000 training rows (residual_binned, 10 prediction deciles); cap 1200 (largest history value); distribution conditioned on value <= 1200",
+      "predicted_prior": "llm, data seed 5: empirical distribution of all 24000 history values (one prior for every candidate)"
+    },
+    "markets/seed6": {
+      "per_candidate": "markets, data seed 6: value = pred_provided x residual ratio from 4400 training rows (residual_binned, 10 prediction deciles); cap 100 (known score cap); distribution conditioned on value <= 100",
+      "predicted_prior": "markets, data seed 6: empirical distribution of all 4400 history values (one prior for every candidate)"
+    },
+    "llm/seed6": {
+      "per_candidate": "llm, data seed 6: value = pred_lgbm x residual ratio from 24000 training rows (residual_binned, 10 prediction deciles); cap 1200 (largest history value); distribution conditioned on value <= 1200",
+      "predicted_prior": "llm, data seed 6: empirical distribution of all 24000 history values (one prior for every candidate)"
+    },
+    "markets/seed7": {
+      "per_candidate": "markets, data seed 7: value = pred_provided x residual ratio from 4400 training rows (residual_binned, 10 prediction deciles); cap 100 (known score cap); distribution conditioned on value <= 100",
+      "predicted_prior": "markets, data seed 7: empirical distribution of all 4400 history values (one prior for every candidate)"
+    },
+    "llm/seed7": {
+      "per_candidate": "llm, data seed 7: value = pred_lgbm x residual ratio from 24000 training rows (residual_binned, 10 prediction deciles); cap 1200 (largest history value); distribution conditioned on value <= 1200",
+      "predicted_prior": "llm, data seed 7: empirical distribution of all 24000 history values (one prior for every candidate)"
+    },
+    "markets/seed8": {
+      "per_candidate": "markets, data seed 8: value = pred_provided x residual ratio from 4400 training rows (residual_binned, 10 prediction deciles); cap 100 (known score cap); distribution conditioned on value <= 100",
+      "predicted_prior": "markets, data seed 8: empirical distribution of all 4400 history values (one prior for every candidate)"
+    },
+    "llm/seed8": {
+      "per_candidate": "llm, data seed 8: value = pred_lgbm x residual ratio from 24000 training rows (residual_binned, 10 prediction deciles); cap 1200 (largest history value); distribution conditioned on value <= 1200",
+      "predicted_prior": "llm, data seed 8: empirical distribution of all 24000 history values (one prior for every candidate)"
+    },
+    "markets/seed9": {
+      "per_candidate": "markets, data seed 9: value = pred_provided x residual ratio from 4400 training rows (residual_binned, 10 prediction deciles); cap 100 (known score cap); distribution conditioned on value <= 100",
+      "predicted_prior": "markets, data seed 9: empirical distribution of all 4400 history values (one prior for every candidate)"
+    },
+    "llm/seed9": {
+      "per_candidate": "llm, data seed 9: value = pred_lgbm x residual ratio from 24000 training rows (residual_binned, 10 prediction deciles); cap 1200 (largest history value); distribution conditioned on value <= 1200",
+      "predicted_prior": "llm, data seed 9: empirical distribution of all 24000 history values (one prior for every candidate)"
+    }
+  },
+  "runtime_s": 402.8492679595947
+}
