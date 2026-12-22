@@ -1,0 +1,63 @@
+seed 4 done, 209s
+seed 1 done, 210s
+seed 2 done, 212s
+seed 3 done, 214s
+seed 5 done, 214s
+seed 0 done, 236s
+seed 6 done, 183s
+seed 7 done, 186s
+seed 8 done, 187s
+seed 9 done, 187s
+    dataset                    algorithm              order  seeds  ratio_of_sums  mean_batch_ratio  p_best  zero_share  ratio_of_sums_ci_half  mean_batch_ratio_ci_half  p_best_ci_half  zero_share_ci_half
+0       llm                       dynkin  random (expected)     10         0.5854            0.5869  0.3679      0.0000                 0.0020                    0.0020          0.0000              0.0000
+1       llm                karisani_rosp  random (expected)     10         0.6125            0.6144  0.3650      0.0000                 0.0027                    0.0027          0.0019              0.0000
+2       llm                karisani_rosp         as in data     10         0.6138            0.6188  0.3458      0.3183                 0.0295                    0.0308          0.0283              0.0337
+3       llm        predicted_prior_beta0  random (expected)     10         0.7275            0.6884  0.5324      0.0000                 0.0163                    0.0163          0.0170              0.0000
+4       llm        predicted_prior_beta0         as in data     10         0.7224            0.6819  0.5192      0.3042                 0.0200                    0.0199          0.0317              0.0195
+5       llm      predicted_prior_beta1/3  random (expected)     10         0.6431            0.6268  0.4614      0.0000                 0.0095                    0.0094          0.0088              0.0000
+6       llm      predicted_prior_beta1/3         as in data     10         0.6292            0.6135  0.4358      0.3617                 0.0257                    0.0265          0.0291              0.0277
+7       llm            prophet_half_emax  random (expected)     10         0.6727            0.6832  0.0726      0.0000                 0.0034                    0.0033          0.0027              0.0000
+8       llm            prophet_half_emax         as in data     10         0.6724            0.6830  0.0742      0.0000                 0.0119                    0.0117          0.0226              0.0000
+9       llm           prophet_median_max  random (expected)     10         0.3527            0.3062  0.2688      0.6917                 0.0525                    0.0481          0.0350              0.0490
+10      llm           prophet_median_max         as in data     10         0.3536            0.3069  0.2692      0.6917                 0.0529                    0.0484          0.0363              0.0490
+11      llm       prophet_secretary_ehlm  random (expected)     10         0.7628            0.7718  0.1427      0.0000                 0.0048                    0.0044          0.0043              0.0000
+12      llm       prophet_secretary_ehlm         as in data     10         0.7586            0.7677  0.1408      0.0000                 0.0096                    0.0088          0.0270              0.0000
+13      llm  prophet_secretary_single_1e  random (expected)     10         0.5792            0.5253  0.4162      0.4675                 0.0632                    0.0593          0.0401              0.0611
+14      llm  prophet_secretary_single_1e         as in data     10         0.5798            0.5258  0.4167      0.4675                 0.0628                    0.0590          0.0391              0.0611
+15      llm        robust_prophet_capped  random (expected)     10         0.5465            0.5482  0.3306      0.0000                 0.0024                    0.0025          0.0017              0.0000
+16      llm        robust_prophet_capped         as in data     10         0.5444            0.5481  0.3108      0.3200                 0.0261                    0.0280          0.0221              0.0291
+17  markets                       dynkin  random (expected)     10         0.6244            0.6244  0.3679      0.0000                 0.0004                    0.0004          0.0000              0.0000
+18  markets                karisani_rosp  random (expected)     10         0.6600            0.6600  0.3500      0.0000                 0.0041                    0.0041          0.0051              0.0000
+19  markets                karisani_rosp         as in data     10         0.6617            0.6617  0.3426      0.3148                 0.0435                    0.0436          0.0345              0.0419
+20  markets        predicted_prior_beta0  random (expected)     10         0.8271            0.8233  0.5701      0.0000                 0.0253                    0.0260          0.0315              0.0000
+21  markets        predicted_prior_beta0         as in data     10         0.8375            0.8340  0.5648      0.1630                 0.0270                    0.0278          0.0468              0.0278
+22  markets      predicted_prior_beta1/3  random (expected)     10         0.6983            0.6966  0.4803      0.0000                 0.0138                    0.0141          0.0178              0.0000
+23  markets      predicted_prior_beta1/3         as in data     10         0.6875            0.6860  0.4352      0.3093                 0.0320                    0.0319          0.0301              0.0325
+24  markets            prophet_half_emax  random (expected)     10         0.7232            0.7233  0.0194      0.0000                 0.0010                    0.0010          0.0001              0.0000
+25  markets            prophet_half_emax         as in data     10         0.7195            0.7196  0.0204      0.0000                 0.0142                    0.0142          0.0146              0.0000
+26  markets           prophet_median_max  random (expected)     10         0.5851            0.5789  0.4696      0.4204                 0.0346                    0.0348          0.0400              0.0348
+27  markets           prophet_median_max         as in data     10         0.5852            0.5790  0.4685      0.4204                 0.0346                    0.0349          0.0476              0.0348
+28  markets       prophet_secretary_ehlm  random (expected)     10         0.7976            0.7978  0.0289      0.0000                 0.0016                    0.0016          0.0011              0.0000
+29  markets       prophet_secretary_ehlm         as in data     10         0.7978            0.7979  0.0333      0.0000                 0.0076                    0.0076          0.0185              0.0000
+30  markets  prophet_secretary_single_1e  random (expected)     10         0.7259            0.7203  0.5100      0.2778                 0.0444                    0.0451          0.0544              0.0450
+31  markets  prophet_secretary_single_1e         as in data     10         0.7259            0.7202  0.4981      0.2778                 0.0444                    0.0451          0.0629              0.0450
+32  markets        robust_prophet_capped  random (expected)     10         0.6788            0.6789  0.1157      0.0000                 0.0024                    0.0024          0.0023              0.0000
+33  markets        robust_prophet_capped         as in data     10         0.6716            0.6718  0.1130      0.1111                 0.0215                    0.0213          0.0361              0.0385
+                                       mean     std  count
+dataset algorithm                                         
+llm     karisani_rosp                0.6316  0.0425     12
+        predicted_prior_beta0        0.7517  0.0408     12
+        predicted_prior_beta1/3      0.6413  0.0444     12
+        prophet_half_emax            0.6583  0.0134     12
+        prophet_median_max           0.5354  0.0498     12
+        prophet_secretary_ehlm       0.7515  0.0131     12
+        prophet_secretary_single_1e  0.6696  0.0394     12
+        robust_prophet_capped        0.5766  0.0325     12
+markets karisani_rosp                0.6629  0.0314     12
+        predicted_prior_beta0        0.7565  0.0416     12
+        predicted_prior_beta1/3      0.6693  0.0305     12
+        prophet_half_emax            0.7225  0.0158     12
+        prophet_median_max           0.5020  0.0482     12
+        prophet_secretary_ehlm       0.7933  0.0069     12
+        prophet_secretary_single_1e  0.6374  0.0483     12
+        robust_prophet_capped        0.6815  0.0357     12
